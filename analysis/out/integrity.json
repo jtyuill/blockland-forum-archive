@@ -1,0 +1,2611 @@
+{
+ "db": "data/forum.db",
+ "at": "2026-11-05T14:45:59Z",
+ "crawl": {
+  "frontier": {
+   "done": 797315,
+   "gone": 19
+  },
+  "pages_by_kind": {
+   "board": {
+    "pages": 13746,
+    "non_200": 0
+   },
+   "home": {
+    "pages": 1,
+    "non_200": 0
+   },
+   "stats": {
+    "pages": 1,
+    "non_200": 0
+   },
+   "topic": {
+    "pages": 783567,
+    "non_200": 0
+   }
+  },
+  "gone_urls": [
+   {
+    "url": "https://forum.blockland.us/index.php?topic=23352.4785",
+    "kind": "topic",
+    "ref_id": 23352,
+    "sub": 4785
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=42328.15",
+    "kind": "topic",
+    "ref_id": 42328,
+    "sub": 15
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=42413.0",
+    "kind": "topic",
+    "ref_id": 42413,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=66566.0",
+    "kind": "topic",
+    "ref_id": 66566,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=89136.15",
+    "kind": "topic",
+    "ref_id": 89136,
+    "sub": 15
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=110830.0",
+    "kind": "topic",
+    "ref_id": 110830,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=132788.0",
+    "kind": "topic",
+    "ref_id": 132788,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=132788.15",
+    "kind": "topic",
+    "ref_id": 132788,
+    "sub": 15
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=132788.60",
+    "kind": "topic",
+    "ref_id": 132788,
+    "sub": 60
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=134427.15",
+    "kind": "topic",
+    "ref_id": 134427,
+    "sub": 15
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=137632.0",
+    "kind": "topic",
+    "ref_id": 137632,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=172245.0",
+    "kind": "topic",
+    "ref_id": 172245,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=177313.15",
+    "kind": "topic",
+    "ref_id": 177313,
+    "sub": 15
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=177313.30",
+    "kind": "topic",
+    "ref_id": 177313,
+    "sub": 30
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=177313.60",
+    "kind": "topic",
+    "ref_id": 177313,
+    "sub": 60
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=203307.30",
+    "kind": "topic",
+    "ref_id": 203307,
+    "sub": 30
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=219652.30",
+    "kind": "topic",
+    "ref_id": 219652,
+    "sub": 30
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=223898.0",
+    "kind": "topic",
+    "ref_id": 223898,
+    "sub": 0
+   },
+   {
+    "url": "https://forum.blockland.us/index.php?topic=241469.0",
+    "kind": "topic",
+    "ref_id": 241469,
+    "sub": 0
+   }
+  ],
+  "incomplete_topics": [
+   {
+    "id": 23352,
+    "board_id": 14,
+    "title": "Ctrl + V game.",
+    "pages": 580,
+    "content_status": 1,
+    "pages_fetched": 579,
+    "pages_gone": 1
+   },
+   {
+    "id": 42328,
+    "board_id": 31,
+    "title": "Homer",
+    "pages": 2,
+    "content_status": 1,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 42413,
+    "board_id": 20,
+    "title": "Shooting Range",
+    "pages": 1,
+    "content_status": 0,
+    "pages_fetched": 0,
+    "pages_gone": 1
+   },
+   {
+    "id": 66566,
+    "board_id": 14,
+    "title": "Re: Love Blockland? You'll love this!",
+    "pages": 2,
+    "content_status": 2,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 89136,
+    "board_id": 31,
+    "title": "slm987",
+    "pages": 2,
+    "content_status": 1,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 110830,
+    "board_id": 1,
+    "title": "ohhh, a new board?",
+    "pages": 2,
+    "content_status": 2,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 132788,
+    "board_id": 14,
+    "title": "Your BL_ID as a topic?",
+    "pages": 6,
+    "content_status": 1,
+    "pages_fetched": 3,
+    "pages_gone": 3
+   },
+   {
+    "id": 134427,
+    "board_id": 31,
+    "title": "destro2426 - HURR SHOO MEE HAO 2 MAEK CARZ IN BL!!",
+    "pages": 2,
+    "content_status": 1,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 137632,
+    "board_id": 31,
+    "title": "A Ghost - General bullstuff and friendry",
+    "pages": 2,
+    "content_status": 2,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 172245,
+    "board_id": 1,
+    "title": "What is your destiny?",
+    "pages": 2,
+    "content_status": 2,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 177313,
+    "board_id": 14,
+    "title": "What topic is your BL_ID?",
+    "pages": 6,
+    "content_status": 1,
+    "pages_fetched": 3,
+    "pages_gone": 3
+   },
+   {
+    "id": 203307,
+    "board_id": 20,
+    "title": "Jasa and Furd's CRP [OPEN!]",
+    "pages": 9,
+    "content_status": 1,
+    "pages_fetched": 8,
+    "pages_gone": 1
+   },
+   {
+    "id": 219652,
+    "board_id": 31,
+    "title": "Impersonator Badspot",
+    "pages": 3,
+    "content_status": 1,
+    "pages_fetched": 2,
+    "pages_gone": 1
+   },
+   {
+    "id": 223898,
+    "board_id": 1,
+    "title": "Trip to Fail Bin?",
+    "pages": 2,
+    "content_status": 2,
+    "pages_fetched": 1,
+    "pages_gone": 1
+   },
+   {
+    "id": 241469,
+    "board_id": 29,
+    "title": "Add-on breaking client-side add-ons",
+    "pages": 1,
+    "content_status": 0,
+    "pages_fetched": 0,
+    "pages_gone": 1
+   }
+  ],
+  "content_status_2_but_pages_gone": 5,
+  "profiles_fetched": 0
+ },
+ "duplicates": [],
+ "topic_coverage": {
+  "topics": {
+   "exact": 274370,
+   "more": 7,
+   "fewer": 109
+  },
+  "expected_posts_from_listing": 9533307,
+  "posts_missing_vs_listing": 738,
+  "posts_surplus_vs_listing": 12,
+  "worst_shortfalls": [
+   {
+    "delta": -45,
+    "id": 132788,
+    "title": "Your BL_ID as a topic?",
+    "expected": 85,
+    "archived": 40
+   },
+   {
+    "delta": -45,
+    "id": 177313,
+    "title": "What topic is your BL_ID?",
+    "expected": 76,
+    "archived": 31
+   },
+   {
+    "delta": -44,
+    "id": 319719,
+    "title": "RIPiecrust",
+    "expected": 61,
+    "archived": 17
+   },
+   {
+    "delta": -39,
+    "id": 319509,
+    "title": "Poll",
+    "expected": 177,
+    "archived": 138
+   },
+   {
+    "delta": -25,
+    "id": 319668,
+    "title": "Badspot & Rotondo - Completely incompetent lately",
+    "expected": 449,
+    "archived": 424
+   },
+   {
+    "delta": -23,
+    "id": 310325,
+    "title": "Why is All Lives Matter considered tribal?",
+    "expected": 62,
+    "archived": 39
+   },
+   {
+    "delta": -15,
+    "id": 23352,
+    "title": "Ctrl + V game.",
+    "expected": 8696,
+    "archived": 8681
+   },
+   {
+    "delta": -15,
+    "id": 66566,
+    "title": "Re: Love Blockland? You'll love this!",
+    "expected": 22,
+    "archived": 7
+   },
+   {
+    "delta": -15,
+    "id": 110830,
+    "title": "ohhh, a new board?",
+    "expected": 29,
+    "archived": 14
+   },
+   {
+    "delta": -15,
+    "id": 137632,
+    "title": "A Ghost - General bullstuff and friendry",
+    "expected": 17,
+    "archived": 2
+   },
+   {
+    "delta": -15,
+    "id": 172245,
+    "title": "What is your destiny?",
+    "expected": 21,
+    "archived": 6
+   },
+   {
+    "delta": -15,
+    "id": 186935,
+    "title": "I'm going to travel into the PAST! (IT'S A JOKE)",
+    "expected": 28,
+    "archived": 13
+   },
+   {
+    "delta": -15,
+    "id": 203307,
+    "title": "Jasa and Furd's CRP [OPEN!]",
+    "expected": 131,
+    "archived": 116
+   },
+   {
+    "delta": -15,
+    "id": 223898,
+    "title": "Trip to Fail Bin?",
+    "expected": 23,
+    "archived": 8
+   },
+   {
+    "delta": -13,
+    "id": 299007,
+    "title": "The Chronology of the Blockland Forums",
+    "expected": 1414,
+    "archived": 1401
+   }
+  ],
+  "topics_with_no_posts": 2,
+  "post_topic_ids_not_in_topics": 0
+ },
+ "boards": [
+  {
+   "id": 1,
+   "name": "General Discussion",
+   "listed_topics": 20901,
+   "archived_topics": 20900,
+   "listed_posts": 627965,
+   "archived_posts": 626650,
+   "post_ratio": 0.9979
+  },
+  {
+   "id": 3,
+   "name": "Help",
+   "listed_topics": 26135,
+   "archived_topics": 26135,
+   "listed_posts": 182473,
+   "archived_posts": 182402,
+   "post_ratio": 0.9996
+  },
+  {
+   "id": 9,
+   "name": "Clan Discussion",
+   "listed_topics": 4567,
+   "archived_topics": 4567,
+   "listed_posts": 264464,
+   "archived_posts": 264567,
+   "post_ratio": 1.0004
+  },
+  {
+   "id": 13,
+   "name": "AoT General",
+   "listed_topics": 1810,
+   "archived_topics": 1810,
+   "listed_posts": 35001,
+   "archived_posts": 35001,
+   "post_ratio": 1.0
+  },
+  {
+   "id": 14,
+   "name": "Off Topic",
+   "listed_topics": 107114,
+   "archived_topics": 106934,
+   "listed_posts": 4405695,
+   "archived_posts": 4413260,
+   "post_ratio": 1.0017
+  },
+  {
+   "id": 16,
+   "name": "AoT Clan Discussion",
+   "listed_topics": 170,
+   "archived_topics": 170,
+   "listed_posts": 4486,
+   "archived_posts": 4486,
+   "post_ratio": 1.0
+  },
+  {
+   "id": 19,
+   "name": "Forum Games",
+   "listed_topics": 4314,
+   "archived_topics": 4314,
+   "listed_posts": 648767,
+   "archived_posts": 649197,
+   "post_ratio": 1.0007
+  },
+  {
+   "id": 20,
+   "name": "Gallery",
+   "listed_topics": 14248,
+   "archived_topics": 14248,
+   "listed_posts": 318953,
+   "archived_posts": 318827,
+   "post_ratio": 0.9996
+  },
+  {
+   "id": 24,
+   "name": "Music",
+   "listed_topics": 3917,
+   "archived_topics": 3917,
+   "listed_posts": 29842,
+   "archived_posts": 29802,
+   "post_ratio": 0.9987
+  },
+  {
+   "id": 26,
+   "name": "Mapping Help",
+   "listed_topics": 1215,
+   "archived_topics": 1215,
+   "listed_posts": 8805,
+   "archived_posts": 8805,
+   "post_ratio": 1.0
+  },
+  {
+   "id": 28,
+   "name": "Suggestions & Requests",
+   "listed_topics": 26461,
+   "archived_topics": 26461,
+   "listed_posts": 285629,
+   "archived_posts": 285147,
+   "post_ratio": 0.9983
+  },
+  {
+   "id": 29,
+   "name": "Modification Help",
+   "listed_topics": 14766,
+   "archived_topics": 14765,
+   "listed_posts": 273161,
+   "archived_posts": 272964,
+   "post_ratio": 0.9993
+  },
+  {
+   "id": 31,
+   "name": "Drama",
+   "listed_topics": 13456,
+   "archived_topics": 13384,
+   "listed_posts": 783220,
+   "archived_posts": 784333,
+   "post_ratio": 1.0014
+  },
+  {
+   "id": 32,
+   "name": "Games",
+   "listed_topics": 23475,
+   "archived_topics": 23475,
+   "listed_posts": 1074565,
+   "archived_posts": 1075514,
+   "post_ratio": 1.0009
+  },
+  {
+   "id": 34,
+   "name": "Add-Ons",
+   "listed_topics": 4456,
+   "archived_topics": 4456,
+   "listed_posts": 197870,
+   "archived_posts": 197592,
+   "post_ratio": 0.9986
+  },
+  {
+   "id": 35,
+   "name": "Maps",
+   "listed_topics": 336,
+   "archived_topics": 336,
+   "listed_posts": 19530,
+   "archived_posts": 19530,
+   "post_ratio": 1.0
+  },
+  {
+   "id": 37,
+   "name": "Faces, Decals, Prints",
+   "listed_topics": 1822,
+   "archived_topics": 1822,
+   "listed_posts": 32687,
+   "archived_posts": 32773,
+   "post_ratio": 1.0026
+  },
+  {
+   "id": 39,
+   "name": "Creativity",
+   "listed_topics": 4593,
+   "archived_topics": 4593,
+   "listed_posts": 292231,
+   "archived_posts": 292897,
+   "post_ratio": 1.0023
+  },
+  {
+   "id": 41,
+   "name": "Development",
+   "listed_topics": 70,
+   "archived_topics": 70,
+   "listed_posts": 25082,
+   "archived_posts": 25107,
+   "post_ratio": 1.001
+  },
+  {
+   "id": 43,
+   "name": "Game Modes",
+   "listed_topics": 198,
+   "archived_topics": 198,
+   "listed_posts": 4955,
+   "archived_posts": 4943,
+   "post_ratio": 0.9976
+  },
+  {
+   "id": 44,
+   "name": "Environment Files",
+   "listed_topics": 138,
+   "archived_topics": 138,
+   "listed_posts": 2341,
+   "archived_posts": 2345,
+   "post_ratio": 1.0017
+  },
+  {
+   "id": 45,
+   "name": "April Fools 2016",
+   "listed_topics": 578,
+   "archived_topics": 578,
+   "listed_posts": 7249,
+   "archived_posts": 6439,
+   "post_ratio": 0.8883
+  }
+ ],
+ "monthly": {
+  "by_year": [
+   {
+    "year": 2009,
+    "stat_posts": 406927,
+    "archived_posts": 413163,
+    "post_ratio": 1.0153,
+    "stat_topics": 14721,
+    "archived_topics": 14461
+   },
+   {
+    "year": 2010,
+    "stat_posts": 1404613,
+    "archived_posts": 1353891,
+    "post_ratio": 0.9639,
+    "stat_topics": 43675,
+    "archived_topics": 40708
+   },
+   {
+    "year": 2011,
+    "stat_posts": 1534818,
+    "archived_posts": 1499624,
+    "post_ratio": 0.9771,
+    "stat_topics": 39251,
+    "archived_topics": 37336
+   },
+   {
+    "year": 2012,
+    "stat_posts": 1480798,
+    "archived_posts": 1457696,
+    "post_ratio": 0.9844,
+    "stat_topics": 35464,
+    "archived_topics": 34452
+   },
+   {
+    "year": 2013,
+    "stat_posts": 956725,
+    "archived_posts": 941989,
+    "post_ratio": 0.9846,
+    "stat_topics": 27141,
+    "archived_topics": 26146
+   },
+   {
+    "year": 2014,
+    "stat_posts": 909675,
+    "archived_posts": 902348,
+    "post_ratio": 0.9919,
+    "stat_topics": 23368,
+    "archived_topics": 22830
+   },
+   {
+    "year": 2015,
+    "stat_posts": 715893,
+    "archived_posts": 710343,
+    "post_ratio": 0.9922,
+    "stat_topics": 17708,
+    "archived_topics": 17411
+   },
+   {
+    "year": 2016,
+    "stat_posts": 588117,
+    "archived_posts": 584985,
+    "post_ratio": 0.9947,
+    "stat_topics": 15166,
+    "archived_topics": 14846
+   },
+   {
+    "year": 2017,
+    "stat_posts": 350876,
+    "archived_posts": 374705,
+    "post_ratio": 1.0679,
+    "stat_topics": 8835,
+    "archived_topics": 9424
+   },
+   {
+    "year": 2018,
+    "stat_posts": 195729,
+    "archived_posts": 193368,
+    "post_ratio": 0.9879,
+    "stat_topics": 5735,
+    "archived_topics": 5553
+   },
+   {
+    "year": 2019,
+    "stat_posts": 63190,
+    "archived_posts": 61510,
+    "post_ratio": 0.9734,
+    "stat_topics": 2946,
+    "archived_topics": 2666
+   },
+   {
+    "year": 2020,
+    "stat_posts": 38742,
+    "archived_posts": 38132,
+    "post_ratio": 0.9843,
+    "stat_topics": 1777,
+    "archived_topics": 1692
+   },
+   {
+    "year": 2021,
+    "stat_posts": 13497,
+    "archived_posts": 13385,
+    "post_ratio": 0.9917,
+    "stat_topics": 867,
+    "archived_topics": 858
+   },
+   {
+    "year": 2022,
+    "stat_posts": 7211,
+    "archived_posts": 7212,
+    "post_ratio": 1.0001,
+    "stat_topics": 347,
+    "archived_topics": 346
+   },
+   {
+    "year": 2023,
+    "stat_posts": 4680,
+    "archived_posts": 4664,
+    "post_ratio": 0.9966,
+    "stat_topics": 185,
+    "archived_topics": 181
+   },
+   {
+    "year": 2024,
+    "stat_posts": 2666,
+    "archived_posts": 2565,
+    "post_ratio": 0.9621,
+    "stat_topics": 209,
+    "archived_topics": 132
+   },
+   {
+    "year": 2025,
+    "stat_posts": 1942,
+    "archived_posts": 1937,
+    "post_ratio": 0.9974,
+    "stat_topics": 110,
+    "archived_topics": 108
+   },
+   {
+    "year": 2026,
+    "stat_posts": 2981,
+    "archived_posts": 2994,
+    "post_ratio": 1.0044,
+    "stat_topics": 223,
+    "archived_topics": 222
+   }
+  ],
+  "by_month": [
+   {
+    "month": "2009-08",
+    "stat_posts": 54396,
+    "archived_posts": 82056,
+    "stat_topics": 2118,
+    "archived_topics": 3124
+   },
+   {
+    "month": "2009-09",
+    "stat_posts": 84462,
+    "archived_posts": 79815,
+    "stat_topics": 2924,
+    "archived_topics": 2652
+   },
+   {
+    "month": "2009-10",
+    "stat_posts": 90025,
+    "archived_posts": 83787,
+    "stat_topics": 3073,
+    "archived_topics": 2723
+   },
+   {
+    "month": "2009-11",
+    "stat_posts": 87919,
+    "archived_posts": 81662,
+    "stat_topics": 3235,
+    "archived_topics": 2864
+   },
+   {
+    "month": "2009-12",
+    "stat_posts": 90125,
+    "archived_posts": 85843,
+    "stat_topics": 3371,
+    "archived_topics": 3098
+   },
+   {
+    "month": "2010-01",
+    "stat_posts": 85990,
+    "archived_posts": 81865,
+    "stat_topics": 2944,
+    "archived_topics": 2713
+   },
+   {
+    "month": "2010-02",
+    "stat_posts": 96569,
+    "archived_posts": 92381,
+    "stat_topics": 3176,
+    "archived_topics": 2955
+   },
+   {
+    "month": "2010-03",
+    "stat_posts": 106788,
+    "archived_posts": 102254,
+    "stat_topics": 3820,
+    "archived_topics": 3477
+   },
+   {
+    "month": "2010-04",
+    "stat_posts": 113108,
+    "archived_posts": 107743,
+    "stat_topics": 3846,
+    "archived_topics": 3491
+   },
+   {
+    "month": "2010-05",
+    "stat_posts": 111174,
+    "archived_posts": 107312,
+    "stat_topics": 3586,
+    "archived_topics": 3325
+   },
+   {
+    "month": "2010-06",
+    "stat_posts": 133235,
+    "archived_posts": 128158,
+    "stat_topics": 4259,
+    "archived_topics": 3981
+   },
+   {
+    "month": "2010-07",
+    "stat_posts": 153964,
+    "archived_posts": 148548,
+    "stat_topics": 4503,
+    "archived_topics": 4223
+   },
+   {
+    "month": "2010-08",
+    "stat_posts": 158174,
+    "archived_posts": 153759,
+    "stat_topics": 4321,
+    "archived_topics": 4063
+   },
+   {
+    "month": "2010-09",
+    "stat_posts": 127539,
+    "archived_posts": 123497,
+    "stat_topics": 3282,
+    "archived_topics": 3072
+   },
+   {
+    "month": "2010-10",
+    "stat_posts": 110795,
+    "archived_posts": 106931,
+    "stat_topics": 3342,
+    "archived_topics": 3145
+   },
+   {
+    "month": "2010-11",
+    "stat_posts": 100719,
+    "archived_posts": 98025,
+    "stat_topics": 3177,
+    "archived_topics": 3026
+   },
+   {
+    "month": "2010-12",
+    "stat_posts": 106558,
+    "archived_posts": 103418,
+    "stat_topics": 3419,
+    "archived_topics": 3237
+   },
+   {
+    "month": "2011-01",
+    "stat_posts": 109071,
+    "archived_posts": 106049,
+    "stat_topics": 3290,
+    "archived_topics": 3131
+   },
+   {
+    "month": "2011-02",
+    "stat_posts": 94825,
+    "archived_posts": 93238,
+    "stat_topics": 2836,
+    "archived_topics": 2679
+   },
+   {
+    "month": "2011-03",
+    "stat_posts": 121001,
+    "archived_posts": 116428,
+    "stat_topics": 3271,
+    "archived_topics": 3038
+   },
+   {
+    "month": "2011-04",
+    "stat_posts": 109201,
+    "archived_posts": 105136,
+    "stat_topics": 3259,
+    "archived_topics": 3048
+   },
+   {
+    "month": "2011-05",
+    "stat_posts": 103817,
+    "archived_posts": 101298,
+    "stat_topics": 3029,
+    "archived_topics": 2861
+   },
+   {
+    "month": "2011-06",
+    "stat_posts": 138131,
+    "archived_posts": 135537,
+    "stat_topics": 3546,
+    "archived_topics": 3385
+   },
+   {
+    "month": "2011-07",
+    "stat_posts": 179422,
+    "archived_posts": 174930,
+    "stat_topics": 4266,
+    "archived_topics": 4049
+   },
+   {
+    "month": "2011-08",
+    "stat_posts": 180759,
+    "archived_posts": 176799,
+    "stat_topics": 3860,
+    "archived_topics": 3693
+   },
+   {
+    "month": "2011-09",
+    "stat_posts": 146206,
+    "archived_posts": 143055,
+    "stat_topics": 3085,
+    "archived_topics": 2947
+   },
+   {
+    "month": "2011-10",
+    "stat_posts": 126243,
+    "archived_posts": 123679,
+    "stat_topics": 3086,
+    "archived_topics": 2966
+   },
+   {
+    "month": "2011-11",
+    "stat_posts": 112540,
+    "archived_posts": 111327,
+    "stat_topics": 2808,
+    "archived_topics": 2718
+   },
+   {
+    "month": "2011-12",
+    "stat_posts": 113602,
+    "archived_posts": 112148,
+    "stat_topics": 2915,
+    "archived_topics": 2821
+   },
+   {
+    "month": "2012-01",
+    "stat_posts": 124240,
+    "archived_posts": 122023,
+    "stat_topics": 2974,
+    "archived_topics": 2899
+   },
+   {
+    "month": "2012-02",
+    "stat_posts": 108569,
+    "archived_posts": 105737,
+    "stat_topics": 2652,
+    "archived_topics": 2576
+   },
+   {
+    "month": "2012-03",
+    "stat_posts": 118208,
+    "archived_posts": 115211,
+    "stat_topics": 2851,
+    "archived_topics": 2739
+   },
+   {
+    "month": "2012-04",
+    "stat_posts": 108324,
+    "archived_posts": 106312,
+    "stat_topics": 2696,
+    "archived_topics": 2616
+   },
+   {
+    "month": "2012-05",
+    "stat_posts": 113750,
+    "archived_posts": 112107,
+    "stat_topics": 2470,
+    "archived_topics": 2409
+   },
+   {
+    "month": "2012-06",
+    "stat_posts": 135762,
+    "archived_posts": 133482,
+    "stat_topics": 3232,
+    "archived_topics": 3096
+   },
+   {
+    "month": "2012-07",
+    "stat_posts": 141879,
+    "archived_posts": 138483,
+    "stat_topics": 3527,
+    "archived_topics": 3372
+   },
+   {
+    "month": "2012-08",
+    "stat_posts": 160481,
+    "archived_posts": 158367,
+    "stat_topics": 4253,
+    "archived_topics": 4085
+   },
+   {
+    "month": "2012-09",
+    "stat_posts": 135031,
+    "archived_posts": 133926,
+    "stat_topics": 3083,
+    "archived_topics": 3004
+   },
+   {
+    "month": "2012-10",
+    "stat_posts": 120027,
+    "archived_posts": 119469,
+    "stat_topics": 2586,
+    "archived_topics": 2627
+   },
+   {
+    "month": "2012-11",
+    "stat_posts": 107867,
+    "archived_posts": 107091,
+    "stat_topics": 2417,
+    "archived_topics": 2368
+   },
+   {
+    "month": "2012-12",
+    "stat_posts": 106660,
+    "archived_posts": 105488,
+    "stat_topics": 2723,
+    "archived_topics": 2661
+   },
+   {
+    "month": "2013-01",
+    "stat_posts": 94911,
+    "archived_posts": 92960,
+    "stat_topics": 2548,
+    "archived_topics": 2420
+   },
+   {
+    "month": "2013-02",
+    "stat_posts": 85339,
+    "archived_posts": 83755,
+    "stat_topics": 2314,
+    "archived_topics": 2246
+   },
+   {
+    "month": "2013-03",
+    "stat_posts": 94560,
+    "archived_posts": 92902,
+    "stat_topics": 2684,
+    "archived_topics": 2583
+   },
+   {
+    "month": "2013-04",
+    "stat_posts": 89931,
+    "archived_posts": 87663,
+    "stat_topics": 2578,
+    "archived_topics": 2363
+   },
+   {
+    "month": "2013-05",
+    "stat_posts": 63776,
+    "archived_posts": 62834,
+    "stat_topics": 2192,
+    "archived_topics": 2076
+   },
+   {
+    "month": "2013-06",
+    "stat_posts": 73411,
+    "archived_posts": 72544,
+    "stat_topics": 2258,
+    "archived_topics": 2194
+   },
+   {
+    "month": "2013-07",
+    "stat_posts": 80443,
+    "archived_posts": 79543,
+    "stat_topics": 2464,
+    "archived_topics": 2413
+   },
+   {
+    "month": "2013-08",
+    "stat_posts": 70999,
+    "archived_posts": 69770,
+    "stat_topics": 2197,
+    "archived_topics": 2118
+   },
+   {
+    "month": "2013-09",
+    "stat_posts": 68569,
+    "archived_posts": 67579,
+    "stat_topics": 1808,
+    "archived_topics": 1756
+   },
+   {
+    "month": "2013-10",
+    "stat_posts": 76642,
+    "archived_posts": 76013,
+    "stat_topics": 1851,
+    "archived_topics": 1819
+   },
+   {
+    "month": "2013-11",
+    "stat_posts": 69951,
+    "archived_posts": 69302,
+    "stat_topics": 1798,
+    "archived_topics": 1769
+   },
+   {
+    "month": "2013-12",
+    "stat_posts": 88193,
+    "archived_posts": 87124,
+    "stat_topics": 2449,
+    "archived_topics": 2389
+   },
+   {
+    "month": "2014-01",
+    "stat_posts": 80513,
+    "archived_posts": 79781,
+    "stat_topics": 2136,
+    "archived_topics": 2097
+   },
+   {
+    "month": "2014-02",
+    "stat_posts": 75999,
+    "archived_posts": 75392,
+    "stat_topics": 2027,
+    "archived_topics": 1967
+   },
+   {
+    "month": "2014-03",
+    "stat_posts": 83651,
+    "archived_posts": 82327,
+    "stat_topics": 2116,
+    "archived_topics": 1967
+   },
+   {
+    "month": "2014-04",
+    "stat_posts": 77461,
+    "archived_posts": 76674,
+    "stat_topics": 1904,
+    "archived_topics": 1880
+   },
+   {
+    "month": "2014-05",
+    "stat_posts": 76303,
+    "archived_posts": 74920,
+    "stat_topics": 1998,
+    "archived_topics": 1896
+   },
+   {
+    "month": "2014-06",
+    "stat_posts": 86348,
+    "archived_posts": 86031,
+    "stat_topics": 2257,
+    "archived_topics": 2243
+   },
+   {
+    "month": "2014-07",
+    "stat_posts": 91688,
+    "archived_posts": 91193,
+    "stat_topics": 2358,
+    "archived_topics": 2338
+   },
+   {
+    "month": "2014-08",
+    "stat_posts": 91141,
+    "archived_posts": 90783,
+    "stat_topics": 2266,
+    "archived_topics": 2244
+   },
+   {
+    "month": "2014-09",
+    "stat_posts": 68570,
+    "archived_posts": 68515,
+    "stat_topics": 1582,
+    "archived_topics": 1574
+   },
+   {
+    "month": "2014-10",
+    "stat_posts": 60500,
+    "archived_posts": 60338,
+    "stat_topics": 1445,
+    "archived_topics": 1428
+   },
+   {
+    "month": "2014-11",
+    "stat_posts": 56528,
+    "archived_posts": 56182,
+    "stat_topics": 1551,
+    "archived_topics": 1501
+   },
+   {
+    "month": "2014-12",
+    "stat_posts": 60973,
+    "archived_posts": 60212,
+    "stat_topics": 1728,
+    "archived_topics": 1695
+   },
+   {
+    "month": "2015-01",
+    "stat_posts": 60171,
+    "archived_posts": 59947,
+    "stat_topics": 1818,
+    "archived_topics": 1778
+   },
+   {
+    "month": "2015-02",
+    "stat_posts": 54336,
+    "archived_posts": 54266,
+    "stat_topics": 1310,
+    "archived_topics": 1297
+   },
+   {
+    "month": "2015-03",
+    "stat_posts": 58857,
+    "archived_posts": 58034,
+    "stat_topics": 1454,
+    "archived_topics": 1425
+   },
+   {
+    "month": "2015-04",
+    "stat_posts": 59703,
+    "archived_posts": 59676,
+    "stat_topics": 1436,
+    "archived_topics": 1425
+   },
+   {
+    "month": "2015-05",
+    "stat_posts": 57837,
+    "archived_posts": 56867,
+    "stat_topics": 1412,
+    "archived_topics": 1367
+   },
+   {
+    "month": "2015-06",
+    "stat_posts": 61944,
+    "archived_posts": 61222,
+    "stat_topics": 1509,
+    "archived_topics": 1479
+   },
+   {
+    "month": "2015-07",
+    "stat_posts": 70995,
+    "archived_posts": 70274,
+    "stat_topics": 1685,
+    "archived_topics": 1664
+   },
+   {
+    "month": "2015-08",
+    "stat_posts": 64302,
+    "archived_posts": 63771,
+    "stat_topics": 1568,
+    "archived_topics": 1528
+   },
+   {
+    "month": "2015-09",
+    "stat_posts": 54370,
+    "archived_posts": 54219,
+    "stat_topics": 1277,
+    "archived_topics": 1267
+   },
+   {
+    "month": "2015-10",
+    "stat_posts": 57174,
+    "archived_posts": 56337,
+    "stat_topics": 1337,
+    "archived_topics": 1307
+   },
+   {
+    "month": "2015-11",
+    "stat_posts": 54212,
+    "archived_posts": 54057,
+    "stat_topics": 1357,
+    "archived_topics": 1343
+   },
+   {
+    "month": "2015-12",
+    "stat_posts": 61992,
+    "archived_posts": 61673,
+    "stat_topics": 1545,
+    "archived_topics": 1531
+   },
+   {
+    "month": "2016-01",
+    "stat_posts": 67024,
+    "archived_posts": 66549,
+    "stat_topics": 1598,
+    "archived_topics": 1581
+   },
+   {
+    "month": "2016-02",
+    "stat_posts": 54699,
+    "archived_posts": 54617,
+    "stat_topics": 1264,
+    "archived_topics": 1256
+   },
+   {
+    "month": "2016-03",
+    "stat_posts": 55153,
+    "archived_posts": 54825,
+    "stat_topics": 1210,
+    "archived_topics": 1201
+   },
+   {
+    "month": "2016-04",
+    "stat_posts": 60340,
+    "archived_posts": 59668,
+    "stat_topics": 1708,
+    "archived_topics": 1673
+   },
+   {
+    "month": "2016-05",
+    "stat_posts": 45132,
+    "archived_posts": 44662,
+    "stat_topics": 1192,
+    "archived_topics": 1168
+   },
+   {
+    "month": "2016-06",
+    "stat_posts": 47902,
+    "archived_posts": 47749,
+    "stat_topics": 1425,
+    "archived_topics": 1415
+   },
+   {
+    "month": "2016-07",
+    "stat_posts": 49589,
+    "archived_posts": 49131,
+    "stat_topics": 1495,
+    "archived_topics": 1300
+   },
+   {
+    "month": "2016-08",
+    "stat_posts": 48052,
+    "archived_posts": 47915,
+    "stat_topics": 1354,
+    "archived_topics": 1341
+   },
+   {
+    "month": "2016-09",
+    "stat_posts": 43222,
+    "archived_posts": 43136,
+    "stat_topics": 1045,
+    "archived_topics": 1042
+   },
+   {
+    "month": "2016-10",
+    "stat_posts": 39944,
+    "archived_posts": 39933,
+    "stat_topics": 936,
+    "archived_topics": 938
+   },
+   {
+    "month": "2016-11",
+    "stat_posts": 38390,
+    "archived_posts": 38350,
+    "stat_topics": 983,
+    "archived_topics": 979
+   },
+   {
+    "month": "2016-12",
+    "stat_posts": 38670,
+    "archived_posts": 38450,
+    "stat_topics": 956,
+    "archived_topics": 952
+   },
+   {
+    "month": "2017-01",
+    "stat_posts": 39844,
+    "archived_posts": 39635,
+    "stat_topics": 945,
+    "archived_topics": 893
+   },
+   {
+    "month": "2017-02",
+    "stat_posts": 28937,
+    "archived_posts": 28837,
+    "stat_topics": 757,
+    "archived_topics": 752
+   },
+   {
+    "month": "2017-03",
+    "stat_posts": 34984,
+    "archived_posts": 34863,
+    "stat_topics": 848,
+    "archived_topics": 845
+   },
+   {
+    "month": "2017-04",
+    "stat_posts": 29736,
+    "archived_posts": 29640,
+    "stat_topics": 780,
+    "archived_topics": 772
+   },
+   {
+    "month": "2017-05",
+    "stat_posts": 28924,
+    "archived_posts": 30250,
+    "stat_topics": 713,
+    "archived_topics": 744
+   },
+   {
+    "month": "2017-06",
+    "stat_posts": 4251,
+    "archived_posts": 27795,
+    "stat_topics": 113,
+    "archived_topics": 770
+   },
+   {
+    "month": "2017-07",
+    "stat_posts": 36074,
+    "archived_posts": 35751,
+    "stat_topics": 1023,
+    "archived_topics": 993
+   },
+   {
+    "month": "2017-08",
+    "stat_posts": 32256,
+    "archived_posts": 32233,
+    "stat_topics": 739,
+    "archived_topics": 736
+   },
+   {
+    "month": "2017-09",
+    "stat_posts": 26146,
+    "archived_posts": 26173,
+    "stat_topics": 641,
+    "archived_topics": 645
+   },
+   {
+    "month": "2017-10",
+    "stat_posts": 28278,
+    "archived_posts": 28290,
+    "stat_topics": 746,
+    "archived_topics": 749
+   },
+   {
+    "month": "2017-11",
+    "stat_posts": 28609,
+    "archived_posts": 28500,
+    "stat_topics": 747,
+    "archived_topics": 740
+   },
+   {
+    "month": "2017-12",
+    "stat_posts": 32837,
+    "archived_posts": 32738,
+    "stat_topics": 783,
+    "archived_topics": 785
+   },
+   {
+    "month": "2018-01",
+    "stat_posts": 27262,
+    "archived_posts": 26521,
+    "stat_topics": 753,
+    "archived_topics": 678
+   },
+   {
+    "month": "2018-02",
+    "stat_posts": 20788,
+    "archived_posts": 20707,
+    "stat_topics": 518,
+    "archived_topics": 517
+   },
+   {
+    "month": "2018-03",
+    "stat_posts": 23681,
+    "archived_posts": 23443,
+    "stat_topics": 635,
+    "archived_topics": 600
+   },
+   {
+    "month": "2018-04",
+    "stat_posts": 22623,
+    "archived_posts": 22647,
+    "stat_topics": 553,
+    "archived_topics": 551
+   },
+   {
+    "month": "2018-05",
+    "stat_posts": 23093,
+    "archived_posts": 22952,
+    "stat_topics": 550,
+    "archived_topics": 543
+   },
+   {
+    "month": "2018-06",
+    "stat_posts": 18579,
+    "archived_posts": 18597,
+    "stat_topics": 469,
+    "archived_topics": 466
+   },
+   {
+    "month": "2018-07",
+    "stat_posts": 13596,
+    "archived_posts": 12529,
+    "stat_topics": 493,
+    "archived_topics": 445
+   },
+   {
+    "month": "2018-08",
+    "stat_posts": 11250,
+    "archived_posts": 11230,
+    "stat_topics": 409,
+    "archived_topics": 407
+   },
+   {
+    "month": "2018-09",
+    "stat_posts": 9852,
+    "archived_posts": 9827,
+    "stat_topics": 366,
+    "archived_topics": 363
+   },
+   {
+    "month": "2018-10",
+    "stat_posts": 10209,
+    "archived_posts": 10163,
+    "stat_topics": 375,
+    "archived_topics": 373
+   },
+   {
+    "month": "2018-11",
+    "stat_posts": 7589,
+    "archived_posts": 7581,
+    "stat_topics": 304,
+    "archived_topics": 301
+   },
+   {
+    "month": "2018-12",
+    "stat_posts": 7207,
+    "archived_posts": 7171,
+    "stat_topics": 310,
+    "archived_topics": 309
+   },
+   {
+    "month": "2019-01",
+    "stat_posts": 6754,
+    "archived_posts": 6689,
+    "stat_topics": 334,
+    "archived_topics": 332
+   },
+   {
+    "month": "2019-02",
+    "stat_posts": 6657,
+    "archived_posts": 6584,
+    "stat_topics": 278,
+    "archived_topics": 272
+   },
+   {
+    "month": "2019-03",
+    "stat_posts": 6667,
+    "archived_posts": 6570,
+    "stat_topics": 239,
+    "archived_topics": 233
+   },
+   {
+    "month": "2019-04",
+    "stat_posts": 5022,
+    "archived_posts": 5018,
+    "stat_topics": 244,
+    "archived_topics": 246
+   },
+   {
+    "month": "2019-05",
+    "stat_posts": 8243,
+    "archived_posts": 8046,
+    "stat_topics": 335,
+    "archived_topics": 331
+   },
+   {
+    "month": "2019-06",
+    "stat_posts": 6737,
+    "archived_posts": 6532,
+    "stat_topics": 253,
+    "archived_topics": 242
+   },
+   {
+    "month": "2019-07",
+    "stat_posts": 5803,
+    "archived_posts": 5537,
+    "stat_topics": 255,
+    "archived_topics": 245
+   },
+   {
+    "month": "2019-08",
+    "stat_posts": 4849,
+    "archived_posts": 4565,
+    "stat_topics": 333,
+    "archived_topics": 219
+   },
+   {
+    "month": "2019-09",
+    "stat_posts": 3937,
+    "archived_posts": 3913,
+    "stat_topics": 155,
+    "archived_topics": 154
+   },
+   {
+    "month": "2019-10",
+    "stat_posts": 3781,
+    "archived_posts": 3439,
+    "stat_topics": 225,
+    "archived_topics": 148
+   },
+   {
+    "month": "2019-11",
+    "stat_posts": 2338,
+    "archived_posts": 2210,
+    "stat_topics": 168,
+    "archived_topics": 118
+   },
+   {
+    "month": "2019-12",
+    "stat_posts": 2402,
+    "archived_posts": 2407,
+    "stat_topics": 127,
+    "archived_topics": 126
+   },
+   {
+    "month": "2020-01",
+    "stat_posts": 2748,
+    "archived_posts": 2705,
+    "stat_topics": 147,
+    "archived_topics": 124
+   },
+   {
+    "month": "2020-02",
+    "stat_posts": 1848,
+    "archived_posts": 1693,
+    "stat_topics": 135,
+    "archived_topics": 130
+   },
+   {
+    "month": "2020-03",
+    "stat_posts": 1608,
+    "archived_posts": 1496,
+    "stat_topics": 126,
+    "archived_topics": 121
+   },
+   {
+    "month": "2020-04",
+    "stat_posts": 4815,
+    "archived_posts": 4692,
+    "stat_topics": 229,
+    "archived_topics": 218
+   },
+   {
+    "month": "2020-05",
+    "stat_posts": 4706,
+    "archived_posts": 4677,
+    "stat_topics": 227,
+    "archived_topics": 223
+   },
+   {
+    "month": "2020-06",
+    "stat_posts": 3455,
+    "archived_posts": 3452,
+    "stat_topics": 157,
+    "archived_topics": 157
+   },
+   {
+    "month": "2020-07",
+    "stat_posts": 3823,
+    "archived_posts": 3800,
+    "stat_topics": 157,
+    "archived_topics": 155
+   },
+   {
+    "month": "2020-08",
+    "stat_posts": 4355,
+    "archived_posts": 4350,
+    "stat_topics": 195,
+    "archived_topics": 192
+   },
+   {
+    "month": "2020-09",
+    "stat_posts": 3410,
+    "archived_posts": 3301,
+    "stat_topics": 137,
+    "archived_topics": 106
+   },
+   {
+    "month": "2020-10",
+    "stat_posts": 3007,
+    "archived_posts": 3009,
+    "stat_topics": 99,
+    "archived_topics": 99
+   },
+   {
+    "month": "2020-11",
+    "stat_posts": 2871,
+    "archived_posts": 2869,
+    "stat_topics": 94,
+    "archived_topics": 94
+   },
+   {
+    "month": "2020-12",
+    "stat_posts": 2096,
+    "archived_posts": 2088,
+    "stat_topics": 74,
+    "archived_topics": 73
+   },
+   {
+    "month": "2021-01",
+    "stat_posts": 1607,
+    "archived_posts": 1607,
+    "stat_topics": 54,
+    "archived_topics": 54
+   },
+   {
+    "month": "2021-02",
+    "stat_posts": 1087,
+    "archived_posts": 1051,
+    "stat_topics": 56,
+    "archived_topics": 52
+   },
+   {
+    "month": "2021-03",
+    "stat_posts": 1409,
+    "archived_posts": 1390,
+    "stat_topics": 97,
+    "archived_topics": 96
+   },
+   {
+    "month": "2021-04",
+    "stat_posts": 664,
+    "archived_posts": 665,
+    "stat_topics": 54,
+    "archived_topics": 54
+   },
+   {
+    "month": "2021-05",
+    "stat_posts": 1079,
+    "archived_posts": 1079,
+    "stat_topics": 76,
+    "archived_topics": 76
+   },
+   {
+    "month": "2021-06",
+    "stat_posts": 989,
+    "archived_posts": 989,
+    "stat_topics": 71,
+    "archived_topics": 71
+   },
+   {
+    "month": "2021-07",
+    "stat_posts": 1119,
+    "archived_posts": 1084,
+    "stat_topics": 60,
+    "archived_topics": 58
+   },
+   {
+    "month": "2021-08",
+    "stat_posts": 1106,
+    "archived_posts": 1103,
+    "stat_topics": 57,
+    "archived_topics": 57
+   },
+   {
+    "month": "2021-09",
+    "stat_posts": 899,
+    "archived_posts": 902,
+    "stat_topics": 85,
+    "archived_topics": 84
+   },
+   {
+    "month": "2021-10",
+    "stat_posts": 1348,
+    "archived_posts": 1343,
+    "stat_topics": 126,
+    "archived_topics": 126
+   },
+   {
+    "month": "2021-11",
+    "stat_posts": 1118,
+    "archived_posts": 1117,
+    "stat_topics": 71,
+    "archived_topics": 71
+   },
+   {
+    "month": "2021-12",
+    "stat_posts": 1072,
+    "archived_posts": 1055,
+    "stat_topics": 60,
+    "archived_topics": 59
+   },
+   {
+    "month": "2022-01",
+    "stat_posts": 1088,
+    "archived_posts": 1092,
+    "stat_topics": 48,
+    "archived_topics": 48
+   },
+   {
+    "month": "2022-02",
+    "stat_posts": 788,
+    "archived_posts": 789,
+    "stat_topics": 34,
+    "archived_topics": 34
+   },
+   {
+    "month": "2022-03",
+    "stat_posts": 538,
+    "archived_posts": 538,
+    "stat_topics": 29,
+    "archived_topics": 29
+   },
+   {
+    "month": "2022-04",
+    "stat_posts": 641,
+    "archived_posts": 642,
+    "stat_topics": 44,
+    "archived_topics": 44
+   },
+   {
+    "month": "2022-05",
+    "stat_posts": 657,
+    "archived_posts": 655,
+    "stat_topics": 30,
+    "archived_topics": 29
+   },
+   {
+    "month": "2022-06",
+    "stat_posts": 584,
+    "archived_posts": 584,
+    "stat_topics": 24,
+    "archived_topics": 24
+   },
+   {
+    "month": "2022-07",
+    "stat_posts": 671,
+    "archived_posts": 671,
+    "stat_topics": 21,
+    "archived_topics": 21
+   },
+   {
+    "month": "2022-08",
+    "stat_posts": 716,
+    "archived_posts": 716,
+    "stat_topics": 27,
+    "archived_topics": 27
+   },
+   {
+    "month": "2022-09",
+    "stat_posts": 495,
+    "archived_posts": 494,
+    "stat_topics": 22,
+    "archived_topics": 22
+   },
+   {
+    "month": "2022-10",
+    "stat_posts": 347,
+    "archived_posts": 348,
+    "stat_topics": 22,
+    "archived_topics": 22
+   },
+   {
+    "month": "2022-11",
+    "stat_posts": 288,
+    "archived_posts": 286,
+    "stat_topics": 25,
+    "archived_topics": 25
+   },
+   {
+    "month": "2022-12",
+    "stat_posts": 398,
+    "archived_posts": 397,
+    "stat_topics": 21,
+    "archived_topics": 21
+   },
+   {
+    "month": "2023-01",
+    "stat_posts": 820,
+    "archived_posts": 812,
+    "stat_topics": 26,
+    "archived_topics": 23
+   },
+   {
+    "month": "2023-02",
+    "stat_posts": 336,
+    "archived_posts": 337,
+    "stat_topics": 12,
+    "archived_topics": 12
+   },
+   {
+    "month": "2023-03",
+    "stat_posts": 483,
+    "archived_posts": 481,
+    "stat_topics": 13,
+    "archived_topics": 13
+   },
+   {
+    "month": "2023-04",
+    "stat_posts": 279,
+    "archived_posts": 281,
+    "stat_topics": 10,
+    "archived_topics": 10
+   },
+   {
+    "month": "2023-05",
+    "stat_posts": 233,
+    "archived_posts": 232,
+    "stat_topics": 11,
+    "archived_topics": 11
+   },
+   {
+    "month": "2023-06",
+    "stat_posts": 536,
+    "archived_posts": 526,
+    "stat_topics": 16,
+    "archived_topics": 15
+   },
+   {
+    "month": "2023-07",
+    "stat_posts": 683,
+    "archived_posts": 685,
+    "stat_topics": 20,
+    "archived_topics": 20
+   },
+   {
+    "month": "2023-08",
+    "stat_posts": 427,
+    "archived_posts": 427,
+    "stat_topics": 25,
+    "archived_topics": 25
+   },
+   {
+    "month": "2023-09",
+    "stat_posts": 270,
+    "archived_posts": 270,
+    "stat_topics": 19,
+    "archived_topics": 19
+   },
+   {
+    "month": "2023-10",
+    "stat_posts": 162,
+    "archived_posts": 162,
+    "stat_topics": 8,
+    "archived_topics": 8
+   },
+   {
+    "month": "2023-11",
+    "stat_posts": 210,
+    "archived_posts": 210,
+    "stat_topics": 10,
+    "archived_topics": 10
+   },
+   {
+    "month": "2023-12",
+    "stat_posts": 241,
+    "archived_posts": 241,
+    "stat_topics": 15,
+    "archived_topics": 15
+   },
+   {
+    "month": "2024-01",
+    "stat_posts": 477,
+    "archived_posts": 476,
+    "stat_topics": 15,
+    "archived_topics": 15
+   },
+   {
+    "month": "2024-02",
+    "stat_posts": 205,
+    "archived_posts": 199,
+    "stat_topics": 14,
+    "archived_topics": 11
+   },
+   {
+    "month": "2024-03",
+    "stat_posts": 365,
+    "archived_posts": 272,
+    "stat_topics": 87,
+    "archived_topics": 14
+   },
+   {
+    "month": "2024-04",
+    "stat_posts": 107,
+    "archived_posts": 106,
+    "stat_topics": 13,
+    "archived_topics": 12
+   },
+   {
+    "month": "2024-05",
+    "stat_posts": 231,
+    "archived_posts": 231,
+    "stat_topics": 10,
+    "archived_topics": 10
+   },
+   {
+    "month": "2024-06",
+    "stat_posts": 118,
+    "archived_posts": 118,
+    "stat_topics": 4,
+    "archived_topics": 4
+   },
+   {
+    "month": "2024-07",
+    "stat_posts": 186,
+    "archived_posts": 186,
+    "stat_topics": 8,
+    "archived_topics": 8
+   },
+   {
+    "month": "2024-08",
+    "stat_posts": 158,
+    "archived_posts": 158,
+    "stat_topics": 16,
+    "archived_topics": 16
+   },
+   {
+    "month": "2024-09",
+    "stat_posts": 77,
+    "archived_posts": 77,
+    "stat_topics": 6,
+    "archived_topics": 6
+   },
+   {
+    "month": "2024-10",
+    "stat_posts": 145,
+    "archived_posts": 145,
+    "stat_topics": 7,
+    "archived_topics": 7
+   },
+   {
+    "month": "2024-11",
+    "stat_posts": 334,
+    "archived_posts": 334,
+    "stat_topics": 14,
+    "archived_topics": 14
+   },
+   {
+    "month": "2024-12",
+    "stat_posts": 263,
+    "archived_posts": 263,
+    "stat_topics": 15,
+    "archived_topics": 15
+   },
+   {
+    "month": "2025-01",
+    "stat_posts": 128,
+    "archived_posts": 128,
+    "stat_topics": 9,
+    "archived_topics": 9
+   },
+   {
+    "month": "2025-02",
+    "stat_posts": 64,
+    "archived_posts": 64,
+    "stat_topics": 2,
+    "archived_topics": 2
+   },
+   {
+    "month": "2025-03",
+    "stat_posts": 206,
+    "archived_posts": 206,
+    "stat_topics": 8,
+    "archived_topics": 8
+   },
+   {
+    "month": "2025-04",
+    "stat_posts": 175,
+    "archived_posts": 172,
+    "stat_topics": 6,
+    "archived_topics": 6
+   },
+   {
+    "month": "2025-05",
+    "stat_posts": 87,
+    "archived_posts": 87,
+    "stat_topics": 7,
+    "archived_topics": 7
+   },
+   {
+    "month": "2025-06",
+    "stat_posts": 96,
+    "archived_posts": 96,
+    "stat_topics": 10,
+    "archived_topics": 10
+   },
+   {
+    "month": "2025-07",
+    "stat_posts": 93,
+    "archived_posts": 93,
+    "stat_topics": 9,
+    "archived_topics": 9
+   },
+   {
+    "month": "2025-08",
+    "stat_posts": 79,
+    "archived_posts": 79,
+    "stat_topics": 3,
+    "archived_topics": 3
+   },
+   {
+    "month": "2025-09",
+    "stat_posts": 201,
+    "archived_posts": 201,
+    "stat_topics": 6,
+    "archived_topics": 6
+   },
+   {
+    "month": "2025-10",
+    "stat_posts": 234,
+    "archived_posts": 234,
+    "stat_topics": 11,
+    "archived_topics": 11
+   },
+   {
+    "month": "2025-11",
+    "stat_posts": 372,
+    "archived_posts": 370,
+    "stat_topics": 27,
+    "archived_topics": 25
+   },
+   {
+    "month": "2025-12",
+    "stat_posts": 207,
+    "archived_posts": 207,
+    "stat_topics": 12,
+    "archived_topics": 12
+   },
+   {
+    "month": "2026-01",
+    "stat_posts": 228,
+    "archived_posts": 227,
+    "stat_topics": 11,
+    "archived_topics": 10
+   },
+   {
+    "month": "2026-02",
+    "stat_posts": 228,
+    "archived_posts": 228,
+    "stat_topics": 10,
+    "archived_topics": 10
+   },
+   {
+    "month": "2026-03",
+    "stat_posts": 602,
+    "archived_posts": 602,
+    "stat_topics": 56,
+    "archived_topics": 56
+   },
+   {
+    "month": "2026-04",
+    "stat_posts": 590,
+    "archived_posts": 590,
+    "stat_topics": 58,
+    "archived_topics": 58
+   },
+   {
+    "month": "2026-05",
+    "stat_posts": 495,
+    "archived_posts": 495,
+    "stat_topics": 45,
+    "archived_topics": 45
+   },
+   {
+    "month": "2026-06",
+    "stat_posts": 229,
+    "archived_posts": 229,
+    "stat_topics": 13,
+    "archived_topics": 13
+   },
+   {
+    "month": "2026-07",
+    "stat_posts": 141,
+    "archived_posts": 141,
+    "stat_topics": 5,
+    "archived_topics": 5
+   },
+   {
+    "month": "2026-08",
+    "stat_posts": 244,
+    "archived_posts": 244,
+    "stat_topics": 13,
+    "archived_topics": 13
+   },
+   {
+    "month": "2026-09",
+    "stat_posts": 152,
+    "archived_posts": 152,
+    "stat_topics": 10,
+    "archived_topics": 10
+   },
+   {
+    "month": "2026-10",
+    "stat_posts": 72,
+    "archived_posts": 86,
+    "stat_topics": 2,
+    "archived_topics": 2
+   }
+  ],
+  "archived_posts_in_months_without_stats": {
+   "2005-07": 10,
+   "2005-10": 556,
+   "2005-11": 659,
+   "2005-12": 1571,
+   "2006-01": 1735,
+   "2006-02": 2649,
+   "2006-03": 2633,
+   "2006-04": 2994,
+   "2006-05": 2801,
+   "2006-06": 3212,
+   "2006-07": 5786,
+   "2006-08": 4346,
+   "2006-09": 3298,
+   "2006-10": 2648,
+   "2006-11": 2315,
+   "2006-12": 3349,
+   "2007-01": 2794,
+   "2007-02": 5686,
+   "2007-03": 8318,
+   "2007-04": 6711,
+   "2007-05": 6953,
+   "2007-06": 8721,
+   "2007-07": 10212,
+   "2007-08": 11622,
+   "2007-09": 10969,
+   "2007-10": 10632,
+   "2007-11": 12265,
+   "2007-12": 12567,
+   "2008-01": 13667,
+   "2008-02": 16337,
+   "2008-03": 16517,
+   "2008-04": 17975,
+   "2008-05": 17509,
+   "2008-06": 27979,
+   "2008-07": 29645,
+   "2008-08": 41011,
+   "2008-09": 48466,
+   "2008-10": 54182,
+   "2008-11": 50452,
+   "2008-12": 60754,
+   "2009-01": 58162,
+   "2009-02": 47933,
+   "2009-03": 52206,
+   "2009-04": 56359,
+   "2009-05": 57587,
+   "2009-06": 72923,
+   "2009-07": 80393
+  }
+ },
+ "totals": {
+  "posts": {
+   "forum": 9651626,
+   "archived": 9532581,
+   "ratio": 0.9877
+  },
+  "topics": {
+   "forum": 279675,
+   "archived": 274486,
+   "ratio": 0.9814
+  },
+  "boards": {
+   "forum": 30,
+   "archived": 22
+  },
+  "members": {
+   "forum_registered": 119775,
+   "archived_ids": 16920,
+   "distinct_posters": 16920
+  }
+ },
+ "posts": {
+  "real_posts": 9532581,
+  "ad_rows": 780399,
+  "ad_rows_synthetic_id": 780398,
+  "null_posted_at": 1,
+  "null_posted_at_ids": [
+   10091412
+  ],
+  "null_author": 2326,
+  "empty_body_text": 133864,
+  "posted_before_2005_10": 10,
+  "posted_before_2005_10_ids": [
+   31322,
+   31333,
+   31337,
+   31339,
+   31346,
+   31365,
+   31378,
+   31409,
+   31411,
+   31642
+  ],
+  "distinct_posters": 16920,
+  "quoting_posts": 3989910,
+  "quote_refs": 4432986,
+  "quote_refs_dangling": 6960,
+  "topics_with_posts_in_multiple_boards": 0
+ },
+ "listings": {
+  "boards": [
+   {
+    "board": 1,
+    "pages": 1046,
+    "listed_rows": 20900,
+    "distinct_topics": 20900,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 1
+   },
+   {
+    "board": 3,
+    "pages": 1307,
+    "listed_rows": 26135,
+    "distinct_topics": 26135,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 9,
+    "pages": 229,
+    "listed_rows": 4567,
+    "distinct_topics": 4567,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 13,
+    "pages": 91,
+    "listed_rows": 1810,
+    "distinct_topics": 1810,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 14,
+    "pages": 5356,
+    "listed_rows": 107113,
+    "distinct_topics": 106934,
+    "repeated_topics": 179,
+    "pages_sharing_topics": 18,
+    "short_pages": 1
+   },
+   {
+    "board": 16,
+    "pages": 9,
+    "listed_rows": 170,
+    "distinct_topics": 170,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 19,
+    "pages": 216,
+    "listed_rows": 4314,
+    "distinct_topics": 4314,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 20,
+    "pages": 713,
+    "listed_rows": 14248,
+    "distinct_topics": 14248,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 24,
+    "pages": 196,
+    "listed_rows": 3917,
+    "distinct_topics": 3917,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 26,
+    "pages": 61,
+    "listed_rows": 1215,
+    "distinct_topics": 1215,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 28,
+    "pages": 1324,
+    "listed_rows": 26461,
+    "distinct_topics": 26461,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 29,
+    "pages": 739,
+    "listed_rows": 14765,
+    "distinct_topics": 14765,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 1
+   },
+   {
+    "board": 31,
+    "pages": 673,
+    "listed_rows": 13456,
+    "distinct_topics": 13384,
+    "repeated_topics": 72,
+    "pages_sharing_topics": 8,
+    "short_pages": 0
+   },
+   {
+    "board": 32,
+    "pages": 1174,
+    "listed_rows": 23475,
+    "distinct_topics": 23475,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 34,
+    "pages": 223,
+    "listed_rows": 4456,
+    "distinct_topics": 4456,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 35,
+    "pages": 17,
+    "listed_rows": 336,
+    "distinct_topics": 336,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 37,
+    "pages": 92,
+    "listed_rows": 1822,
+    "distinct_topics": 1822,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 39,
+    "pages": 230,
+    "listed_rows": 4593,
+    "distinct_topics": 4593,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 41,
+    "pages": 4,
+    "listed_rows": 70,
+    "distinct_topics": 70,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 43,
+    "pages": 10,
+    "listed_rows": 198,
+    "distinct_topics": 198,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 44,
+    "pages": 7,
+    "listed_rows": 138,
+    "distinct_topics": 138,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 0
+   },
+   {
+    "board": 45,
+    "pages": 29,
+    "listed_rows": 558,
+    "distinct_topics": 558,
+    "repeated_topics": 0,
+    "pages_sharing_topics": 0,
+    "short_pages": 1
+   }
+  ]
+ },
+ "topic_pages": {
+  "pages_checked": 28237
+ },
+ "raw": {
+  "checked": 797315,
+  "results": {
+   "ok": 797314,
+   "sha_mismatch": 1
+  },
+  "bad_urls": {
+   "sha_mismatch": [
+    "https://forum.blockland.us/index.php?board=45.0"
+   ]
+  }
+ },
+ "refetch": {
+  "https://forum.blockland.us/index.php?board=1.1340": "board listing has 19 of 20 topics",
+  "https://forum.blockland.us/index.php?board=14.53380": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53400": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53420": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53440": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53460": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53480": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53500": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53520": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53540": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53560": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53580": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53600": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53620": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53640": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53660": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53680": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53700": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.53720": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.8780": "board listing has 19 of 20 topics",
+  "https://forum.blockland.us/index.php?board=29.540": "board listing has 19 of 20 topics",
+  "https://forum.blockland.us/index.php?board=31.6660": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6680": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6700": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6720": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6740": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6760": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6780": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=31.6800": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=45.0": "board listing has 0 of 20 topics",
+  "https://forum.blockland.us/index.php?topic=106394.165": "topic page has 3 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=110830.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=132788.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=132788.15": "not stored",
+  "https://forum.blockland.us/index.php?topic=132788.60": "not stored",
+  "https://forum.blockland.us/index.php?topic=134427.15": "not stored",
+  "https://forum.blockland.us/index.php?topic=137632.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=140720.44115": "topic page has 8 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=172245.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=177313.15": "not stored",
+  "https://forum.blockland.us/index.php?topic=177313.30": "not stored",
+  "https://forum.blockland.us/index.php?topic=177313.60": "not stored",
+  "https://forum.blockland.us/index.php?topic=180865.15": "topic page has 9 of 12 posts",
+  "https://forum.blockland.us/index.php?topic=181146.5295": "topic page has 4 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=186935.0": "topic page has 0 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=191179.30": "topic page has 12 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=203307.30": "not stored",
+  "https://forum.blockland.us/index.php?topic=219652.30": "not stored",
+  "https://forum.blockland.us/index.php?topic=223898.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=231633.30": "topic page has 7 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=23352.4785": "not stored",
+  "https://forum.blockland.us/index.php?topic=237017.0": "topic page has 9 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=241469.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=243083.0": "topic page has 14 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=252508.15": "topic page has 5 of 14 posts",
+  "https://forum.blockland.us/index.php?topic=261654.30": "topic page has 7 of 12 posts",
+  "https://forum.blockland.us/index.php?topic=292588.15": "topic page has 6 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=297345.9090": "topic page has 13 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=299847.11205": "topic page has 10 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=310249.0": "topic page has 9 of 10 posts",
+  "https://forum.blockland.us/index.php?topic=310300.15": "topic page has 13 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=310317.0": "topic page has 5 of 7 posts",
+  "https://forum.blockland.us/index.php?topic=310322.0": "topic page has 13 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=310325.30": "topic page has 9 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=310332.0": "topic page has 6 of 9 posts",
+  "https://forum.blockland.us/index.php?topic=310338.0": "topic page has 6 of 9 posts",
+  "https://forum.blockland.us/index.php?topic=311289.300": "topic page has 13 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=313491.0": "topic page has 5 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=314725.15": "topic page has 8 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=317220.60": "topic page has 5 of 7 posts",
+  "https://forum.blockland.us/index.php?topic=319562.0": "topic page has 14 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=319589.15": "topic page has 14 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=319593.0": "topic page has 14 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=319666.0": "topic page has 5 of 7 posts",
+  "https://forum.blockland.us/index.php?topic=319674.0": "topic page has 11 of 12 posts",
+  "https://forum.blockland.us/index.php?topic=319677.0": "topic page has 4 of 5 posts",
+  "https://forum.blockland.us/index.php?topic=319678.15": "topic page has 11 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=319682.0": "topic page has 3 of 4 posts",
+  "https://forum.blockland.us/index.php?topic=319698.0": "topic page has 12 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=319708.0": "topic page has 5 of 7 posts",
+  "https://forum.blockland.us/index.php?topic=319719.15": "topic page has 2 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=319719.30": "topic page has 0 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=42328.15": "not stored",
+  "https://forum.blockland.us/index.php?topic=42413.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=5417.128580": "topic page has 8 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=5879.3630": "topic page has 6 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=64174.60": "topic page has 10 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=65020.30": "topic page has 13 of 15 posts",
+  "https://forum.blockland.us/index.php?topic=66566.0": "not stored",
+  "https://forum.blockland.us/index.php?topic=89136.15": "not stored",
+  "https://forum.blockland.us/index.php?topic=9414.540": "topic page has 11 of 15 posts"
+ }
+}
