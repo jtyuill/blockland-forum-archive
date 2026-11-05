@@ -1,9 +1,9 @@
 {
  "db": "data/forum.db",
- "at": "2026-11-05T14:45:59Z",
+ "at": "2026-11-05T18:24:10Z",
  "crawl": {
   "frontier": {
-   "done": 797315,
+   "done": 814235,
    "gone": 19
   },
   "pages_by_kind": {
@@ -13,6 +13,10 @@
    },
    "home": {
     "pages": 1,
+    "non_200": 0
+   },
+   "profile": {
+    "pages": 16920,
     "non_200": 0
    },
    "stats": {
@@ -278,7 +282,7 @@
    }
   ],
   "content_status_2_but_pages_gone": 5,
-  "profiles_fetched": 0
+  "profiles_fetched": 16920
  },
  "duplicates": [],
  "topic_coverage": {
@@ -315,7 +319,7 @@
    {
     "delta": -39,
     "id": 319509,
-    "title": "Poll",
+    "title": "should pie crust/pastry crust/woof be made BOS",
     "expected": 177,
     "archived": 138
    },
@@ -2340,9 +2344,9 @@
     "board": 14,
     "pages": 5356,
     "listed_rows": 107113,
-    "distinct_topics": 106934,
-    "repeated_topics": 179,
-    "pages_sharing_topics": 18,
+    "distinct_topics": 106924,
+    "repeated_topics": 189,
+    "pages_sharing_topics": 21,
     "short_pages": 1
    },
    {
@@ -2492,31 +2496,40 @@
    {
     "board": 45,
     "pages": 29,
-    "listed_rows": 558,
-    "distinct_topics": 558,
+    "listed_rows": 578,
+    "distinct_topics": 578,
     "repeated_topics": 0,
     "pages_sharing_topics": 0,
-    "short_pages": 1
+    "short_pages": 0
    }
   ]
  },
  "topic_pages": {
   "pages_checked": 28237
  },
- "raw": {
-  "checked": 797315,
-  "results": {
-   "ok": 797314,
-   "sha_mismatch": 1
+ "refetch_history": {
+  "refetched": 72,
+  "topic_pages": {
+   "identical": 42
   },
-  "bad_urls": {
-   "sha_mismatch": [
-    "https://forum.blockland.us/index.php?board=45.0"
-   ]
-  }
+  "board_pages": {
+   "identical": 10,
+   "changed": 20
+  },
+  "board_topics_gained": 79,
+  "board_topics_gained_not_in_census": [],
+  "still_flagged_already_refetched": 71
+ },
+ "raw": {
+  "checked": 814235,
+  "results": {
+   "ok": 814235
+  },
+  "bad_urls": {}
  },
  "refetch": {
   "https://forum.blockland.us/index.php?board=1.1340": "board listing has 19 of 20 topics",
+  "https://forum.blockland.us/index.php?board=14.53360": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=14.53380": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=14.53400": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=14.53420": "board listing shares topics with another page",
@@ -2535,7 +2548,8 @@
   "https://forum.blockland.us/index.php?board=14.53680": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=14.53700": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=14.53720": "board listing shares topics with another page",
-  "https://forum.blockland.us/index.php?board=14.8780": "board listing has 19 of 20 topics",
+  "https://forum.blockland.us/index.php?board=14.8760": "board listing shares topics with another page",
+  "https://forum.blockland.us/index.php?board=14.8780": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=29.540": "board listing has 19 of 20 topics",
   "https://forum.blockland.us/index.php?board=31.6660": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=31.6680": "board listing shares topics with another page",
@@ -2545,7 +2559,6 @@
   "https://forum.blockland.us/index.php?board=31.6760": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=31.6780": "board listing shares topics with another page",
   "https://forum.blockland.us/index.php?board=31.6800": "board listing shares topics with another page",
-  "https://forum.blockland.us/index.php?board=45.0": "board listing has 0 of 20 topics",
   "https://forum.blockland.us/index.php?topic=106394.165": "topic page has 3 of 15 posts",
   "https://forum.blockland.us/index.php?topic=110830.0": "not stored",
   "https://forum.blockland.us/index.php?topic=132788.0": "not stored",

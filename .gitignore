@@ -3,3 +3,5 @@ __pycache__/
 data/
 logs/
 progress.json
+# regenerable analysis caches (text_over_time --reuse)
+analysis/out/**/*.parquet

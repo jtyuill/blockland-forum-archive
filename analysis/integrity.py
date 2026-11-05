@@ -290,6 +290,42 @@ def topic_page_check(conn, expected_by_topic, topic_ids, workers=8):
     return {"pages_checked": len(jobs), "_flagged": flagged}
 
 
+def refetch_history(conn, flagged):
+    """Compare every superseded raw copy with the page that replaced it.
+
+    A refetch that yields the same post (or topic) ids shows the gap is on
+    the server, not in the crawl.
+    """
+    manifest = os.path.join(ROOT, "data", "raw_superseded", "manifest.json")
+    if not os.path.exists(manifest):
+        return None
+    with open(manifest) as f:
+        entries = json.load(f)
+    current = dict(conn.execute("SELECT url,path FROM pages"))
+    out = {"topic": Counter(), "board": Counter()}
+    gained, gained_unknown = set(), set()
+    for e in entries:
+        url = e["url"]
+        kind = "board" if "?board=" in url else "topic"
+        old, new = _read_raw(os.path.join(ROOT, e["path"])), _read_raw(current[url])
+        if kind == "topic":
+            tid = int(re.search(r"topic=(\d+)", url).group(1))
+            ids = [{p["id"] for p in parse.parse_topic_page(page, tid)["posts"] if not p["is_ad"]}
+                   for page in (old, new)]
+        else:
+            ids = [{t["id"] for t in parse.parse_board_page(page)["topics"]} for page in (old, new)]
+            gained |= ids[1] - ids[0]
+        out[kind]["identical" if ids[0] == ids[1] else "changed"] += 1
+    if gained:
+        known = {r[0] for r in conn.execute(
+            f"SELECT id FROM topics WHERE id IN ({','.join(map(str, gained))})")}
+        gained_unknown = gained - known
+    return {"refetched": len(entries), "topic_pages": dict(out["topic"]),
+            "board_pages": dict(out["board"]), "board_topics_gained": len(gained),
+            "board_topics_gained_not_in_census": sorted(gained_unknown),
+            "still_flagged_already_refetched": len(set(flagged) & {e["url"] for e in entries})}
+
+
 def board_coverage(conn, per_board):
     out = []
     archived_topics = dict(conn.execute("SELECT board_id,COUNT(*) FROM topics GROUP BY 1"))
@@ -435,6 +471,17 @@ def render(r):
           f"{len(rf)} URLs in `refetch_urls.txt`:", ""]
     L += [f"- {n} × {why}" for why, n in Counter(
         re.sub(r"\d+ of \d+", "N of M", w) for w in rf.values()).most_common()]
+    h = r.get("refetch_history")
+    if h:
+        L += ["", "### Refetch history", "",
+              f"{h['refetched']} pages were fetched a second time; their first copies are in "
+              "`data/raw_superseded/`. Re-parsing both copies:", "",
+              f"- Topic pages: {h['topic_pages']} (same real post ids = identical)",
+              f"- Board listings: {h['board_pages']}; topic ids that appeared only in the new "
+              f"copy: {h['board_topics_gained']}, of which not in the topic census: "
+              f"{len(h['board_topics_gained_not_in_census'])}",
+              f"- URLs flagged above that were already refetched: "
+              f"{h['still_flagged_already_refetched']} of {len(rf)}"]
     L += ["", "## Boards", "", "| Id | Board | Topics listed | archived | Posts listed | archived | Ratio |",
           "|---:|---|---:|---:|---:|---:|---:|"]
     L += [f"| {b['id']} | {b['name']} | {b['listed_topics']:,} | {b['archived_topics']:,} | "
@@ -495,6 +542,7 @@ def main():
     log(f"re-parsing pages of {len(suspect)} topics")
     r["topic_pages"] = topic_page_check(conn, expected, suspect)
     refetch = r["listings"].pop("_flagged") | r["topic_pages"].pop("_flagged")
+    log("refetch history"); r["refetch_history"] = refetch_history(conn, refetch)
     if not args.skip_raw:
         log("verifying raw pages"); r["raw"] = verify_raw(conn)
         for status, urls in r["raw"]["bad_urls"].items():

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Export a crawl database to analysis-friendly CSV / JSONL and a summary.
+"""Export a crawl database to analysis-friendly files and a summary.
 
+Small tables go to CSV; posts, ads and the quote network go to Parquet
+(zstd), because a CSV of 9.5M HTML bodies is neither small nor safe to parse.
 Works with either the smoke-test database or the full archive: every table is
 optional, so partial crawls export cleanly.
 
-    python scrape/export.py --db data/smoke.db --out data/exports/smoke
+    .venv/bin/python scrape/export.py --db data/forum.db --out data/exports/full
 """
 from __future__ import annotations
 
@@ -13,14 +15,21 @@ import csv
 import json
 import os
 import sqlite3
-import sys
 from collections import Counter
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+BATCH = 50_000
+SQL_TYPES = {"INTEGER": pa.int64(), "REAL": pa.float64()}
+# JSON-encoded columns that become typed Parquet lists.
+LIST_COLUMNS = {"links": pa.list_(pa.string()), "quote_msg_ids": pa.list_(pa.int64())}
+
 
 def connect(path):
-    conn = sqlite3.connect(path)
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -31,23 +40,101 @@ def table_exists(conn, name):
     ).fetchone() is not None
 
 
-def cols(conn, table):
-    return [r["name"] for r in conn.execute(f"PRAGMA table_info({table})")]
-
-
-def dump(conn, table, path, where="1=1", order="rowid"):
+def dump_csv(conn, table, path, order="rowid"):
     if not table_exists(conn, table):
         return 0
-    cur = conn.execute(f"SELECT * FROM {table} WHERE {where} ORDER BY {order}")
+    cur = conn.execute(f"SELECT * FROM {table} ORDER BY {order}")
     names = [d[0] for d in cur.description]
     n = 0
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(names)
         for row in cur:
-            w.writerow([row[k] for k in names])
+            w.writerow(row)
             n += 1
     return n
+
+
+def json_list(text):
+    try:
+        v = json.loads(text) if text else []
+    except ValueError:
+        return []
+    return v if isinstance(v, list) else []
+
+
+def table_schema(conn, table):
+    fields = []
+    for r in conn.execute(f"PRAGMA table_info({table})"):
+        typ = LIST_COLUMNS.get(r["name"]) or SQL_TYPES.get(r["type"].upper(), pa.string())
+        fields.append(pa.field(r["name"], typ))
+    return pa.schema(fields)
+
+
+def dump_posts(conn, path, is_ad, on_row=None):
+    """Stream posts with the given is_ad flag to Parquet; return row count."""
+    schema = table_schema(conn, "posts")
+    names = schema.names
+    list_idx = {i for i, n in enumerate(names) if n in LIST_COLUMNS}
+    n = 0
+    with pq.ParquetWriter(path, schema, compression="zstd") as w:
+        cols = [[] for _ in names]
+        for row in conn.execute("SELECT * FROM posts WHERE is_ad=? ORDER BY id", (is_ad,)):
+            for i, v in enumerate(row):
+                cols[i].append(json_list(v) if i in list_idx else v)
+            if on_row:
+                on_row(row)
+            n += 1
+            if len(cols[0]) >= BATCH:
+                w.write_table(pa.table(cols, schema=schema))
+                cols = [[] for _ in names]
+        if cols[0]:
+            w.write_table(pa.table(cols, schema=schema))
+    return n
+
+
+class PostSideTables:
+    """Link domains and quote edges, gathered during the single posts pass."""
+
+    EDGE_SCHEMA = pa.schema([("src_post", pa.int64()), ("src_author_id", pa.int64()),
+                             ("src_author", pa.string()), ("dst_post", pa.int64()),
+                             ("posted_at", pa.string())])
+
+    def __init__(self, edges_path):
+        self.domains = Counter()
+        self.links = 0
+        self.edges = 0
+        self.buf = {k: [] for k in self.EDGE_SCHEMA.names}
+        self.writer = pq.ParquetWriter(edges_path, self.EDGE_SCHEMA, compression="zstd")
+
+    def __call__(self, row):
+        for u in json_list(row["links"]):
+            try:
+                host = (urlparse(u).hostname or "").lower()
+            except ValueError:
+                continue
+            if host:
+                self.domains[host] += 1
+                self.links += 1
+        for dst in json_list(row["quote_msg_ids"]):
+            b = self.buf
+            b["src_post"].append(row["id"])
+            b["src_author_id"].append(row["author_id"])
+            b["src_author"].append(row["author_name"])
+            b["dst_post"].append(int(dst))
+            b["posted_at"].append(row["posted_at"])
+            self.edges += 1
+        if len(self.buf["src_post"]) >= BATCH:
+            self.flush()
+
+    def flush(self):
+        if self.buf["src_post"]:
+            self.writer.write_table(pa.table(self.buf, schema=self.EDGE_SCHEMA))
+            self.buf = {k: [] for k in self.EDGE_SCHEMA.names}
+
+    def close(self):
+        self.flush()
+        self.writer.close()
 
 
 def main():
@@ -58,82 +145,33 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     conn = connect(args.db)
+    out = lambda name: os.path.join(args.out, name)  # noqa: E731
     counts = {}
-    counts["boards"] = dump(conn, "boards", f"{args.out}/boards.csv", order="id")
-    counts["topics"] = dump(conn, "topics", f"{args.out}/topics.csv", order="id")
-    counts["posts"] = dump(conn, "posts", f"{args.out}/posts.csv",
-                           where="is_ad=0", order="id")
-    counts["ads"] = dump(conn, "posts", f"{args.out}/ads.csv",
-                         where="is_ad=1", order="id")
-    counts["members"] = dump(conn, "members", f"{args.out}/members.csv", order="id")
-    counts["monthly_stats"] = dump(conn, "monthly_stats", f"{args.out}/monthly_stats.csv",
-                                   order="year,month")
-    counts["forum_totals"] = dump(conn, "forum_totals", f"{args.out}/forum_totals.csv",
-                                  where="1=1", order="key")
+    for table, order in (("boards", "id"), ("topics", "id"), ("members", "id"),
+                         ("monthly_stats", "year,month"), ("forum_totals", "key")):
+        counts[table] = dump_csv(conn, table, out(f"{table}.csv"), order=order)
 
-    # JSONL: one post per line, handier than CSV for text mining
-    n = 0
+    side = None
     if table_exists(conn, "posts"):
-        with open(f"{args.out}/posts.jsonl", "w", encoding="utf-8") as f:
-            for r in conn.execute(
-                    "SELECT id,topic_id,board_id,author_id,author_name,posted_at,"
-                    "body_text,links,quote_msg_ids,modified FROM posts "
-                    "WHERE is_ad=0 ORDER BY posted_at"):
-                d = dict(r)
-                for k in ("links", "quote_msg_ids"):
-                    try:
-                        d[k] = json.loads(d[k] or "[]")
-                    except Exception:
-                        d[k] = []
-                f.write(json.dumps(d, ensure_ascii=False) + "\n")
-                n += 1
-    counts["posts_jsonl"] = n
-
-    # link domains (link-rot analysis)
-    domains = Counter()
-    links = 0
-    if table_exists(conn, "posts"):
-        for r in conn.execute("SELECT links FROM posts WHERE is_ad=0 AND links IS NOT NULL"):
-            try:
-                for u in json.loads(r["links"]):
-                    host = (urlparse(u).hostname or "").lower()
-                    if host:
-                        domains[host] += 1
-                        links += 1
-            except Exception:
-                pass
-    with open(f"{args.out}/link_domains.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["domain", "n"])
-        for d, c in domains.most_common():
-            w.writerow([d, c])
-
-    # quote edges: src post -> quoted post (a citation / reply network)
-    edges = 0
-    if table_exists(conn, "posts"):
-        with open(f"{args.out}/quote_edges.csv", "w", newline="", encoding="utf-8") as f:
+        side = PostSideTables(out("quote_edges.parquet"))
+        try:
+            counts["posts"] = dump_posts(conn, out("posts.parquet"), 0, on_row=side)
+        finally:
+            side.close()
+        counts["ads"] = dump_posts(conn, out("ads.parquet"), 1)
+        counts["quote_edges"] = side.edges
+        with open(out("link_domains.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["src_post", "src_author", "dst_post", "posted_at"])
-            for r in conn.execute(
-                    "SELECT id,author_name,posted_at,quote_msg_ids FROM posts "
-                    "WHERE is_ad=0 AND quote_msg_ids IS NOT NULL AND quote_msg_ids<>'[]'"):
-                try:
-                    ids = json.loads(r["quote_msg_ids"])
-                except Exception:
-                    continue
-                for dst in ids:
-                    w.writerow([r["id"], r["author_name"], dst, r["posted_at"]])
-                    edges += 1
-    counts["quote_edges"] = edges
+            w.writerow(["domain", "n"])
+            w.writerows(side.domains.most_common())
 
-    # summary / coverage
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "db": os.path.abspath(args.db),
-        "db_bytes": os.path.getsize(args.db) if os.path.exists(args.db) else None,
+        "db_bytes": os.path.getsize(args.db),
         "counts": counts,
-        "total_links": links,
-        "distinct_domains": len(domains),
+        "total_links": side.links if side else 0,
+        "distinct_domains": len(side.domains) if side else 0,
     }
     if table_exists(conn, "topics"):
         summary["topics_with_body"] = conn.execute(
@@ -145,10 +183,13 @@ def main():
             "SELECT MIN(posted_at), MAX(posted_at), COUNT(DISTINCT author_id) "
             "FROM posts WHERE is_ad=0").fetchone()
         summary["post_date_min"], summary["post_date_max"], summary["distinct_posters"] = row
+    if table_exists(conn, "members"):
+        summary["members_with_profile"] = conn.execute(
+            "SELECT COUNT(*) FROM members WHERE fetched_at IS NOT NULL").fetchone()[0]
     if table_exists(conn, "monthly_stats"):
         summary["months_of_history"] = conn.execute(
             "SELECT COUNT(*) FROM monthly_stats").fetchone()[0]
-    with open(f"{args.out}/summary.json", "w", encoding="utf-8") as f:
+    with open(out("summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
 

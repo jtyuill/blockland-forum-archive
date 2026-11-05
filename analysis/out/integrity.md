@@ -1,6 +1,6 @@
 # Archive integrity audit
 
-Database: `data/forum.db`, audited 2026-11-05T14:45:59Z.
+Database: `data/forum.db`, audited 2026-11-05T18:24:10Z.
 
 ## Totals vs the forum's own counters
 
@@ -34,7 +34,7 @@ Database: `data/forum.db`, audited 2026-11-05T14:45:59Z.
 | 132788 | Your BL_ID as a topic? | 85 | 40 |
 | 177313 | What topic is your BL_ID? | 76 | 31 |
 | 319719 | RIPiecrust | 61 | 17 |
-| 319509 | Poll | 177 | 138 |
+| 319509 | should pie crust/pastry crust/woof be made BOS | 177 | 138 |
 | 319668 | Badspot & Rotondo - Completely incompetent lately | 449 | 424 |
 | 310325 | Why is All Lives Matter considered tribal? | 62 | 39 |
 | 23352 | Ctrl + V game. | 8,696 | 8,681 |
@@ -49,9 +49,9 @@ Database: `data/forum.db`, audited 2026-11-05T14:45:59Z.
 
 ## Crawl state
 
-- Frontier: {'done': 797315, 'gone': 19}
-- Pages: {'board': {'pages': 13746, 'non_200': 0}, 'home': {'pages': 1, 'non_200': 0}, 'stats': {'pages': 1, 'non_200': 0}, 'topic': {'pages': 783567, 'non_200': 0}}
-- Member profiles fetched: 0
+- Frontier: {'done': 814235, 'gone': 19}
+- Pages: {'board': {'pages': 13746, 'non_200': 0}, 'home': {'pages': 1, 'non_200': 0}, 'profile': {'pages': 16920, 'non_200': 0}, 'stats': {'pages': 1, 'non_200': 0}, 'topic': {'pages': 783567, 'non_200': 0}}
+- Member profiles fetched: 16,920
 - Topics with `gone` pages or `content_status<2`: 15 (5 marked complete despite a gone page)
 
 | Topic | Title | Pages | Stored | Gone | Status |
@@ -79,21 +79,28 @@ Rows repeated across pages mean the server answered a page with another page's t
 | Board | Pages | Listed rows | Distinct topics | Repeated | Pages sharing topics | Short pages |
 |---:|---:|---:|---:|---:|---:|---:|
 | 1 | 1,046 | 20,900 | 20,900 | 0 | 0 | 1 |
-| 14 | 5,356 | 107,113 | 106,934 | 179 | 18 | 1 |
+| 14 | 5,356 | 107,113 | 106,924 | 189 | 21 | 1 |
 | 29 | 739 | 14,765 | 14,765 | 0 | 0 | 1 |
 | 31 | 673 | 13,456 | 13,384 | 72 | 8 | 0 |
-| 45 | 29 | 558 | 558 | 0 | 0 | 1 |
 
 ## Pages to refetch
 
 Topic pages re-parsed for short/incomplete topics: 28,237.
 
-91 URLs in `refetch_urls.txt`:
+92 URLs in `refetch_urls.txt`:
 
 - 42 × topic page has N of M posts
-- 26 × board listing shares topics with another page
+- 29 × board listing shares topics with another page
 - 19 × not stored
-- 4 × board listing has N of M topics
+- 2 × board listing has N of M topics
+
+### Refetch history
+
+72 pages were fetched a second time; their first copies are in `data/raw_superseded/`. Re-parsing both copies:
+
+- Topic pages: {'identical': 42} (same real post ids = identical)
+- Board listings: {'identical': 10, 'changed': 20}; topic ids that appeared only in the new copy: 79, of which not in the topic census: 0
+- URLs flagged above that were already refetched: 71 of 92
 
 ## Boards
 
@@ -149,5 +156,4 @@ Archived posts dated before the statistics page begins (2009-08): 968,069 across
 
 ## Raw pages
 
-- Checked 797,315: {'ok': 797314, 'sha_mismatch': 1}
-- sha_mismatch: ['https://forum.blockland.us/index.php?board=45.0']
+- Checked 814,235: {'ok': 814235}

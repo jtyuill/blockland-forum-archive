@@ -25,6 +25,7 @@ Usage
     .venv/bin/python scrape/crawl.py run --workers 6 --rate 6
     .venv/bin/python scrape/crawl.py status
     .venv/bin/python scrape/crawl.py queue-profiles --top 3000
+    .venv/bin/python scrape/crawl.py reparse-profiles   # after a parse.py fix
 
 Use the project venv: the system python3 does not have lxml installed.
 """
@@ -695,6 +696,19 @@ def cmd_queue_profiles(args):
     print(f"queued {n} profiles")
 
 
+def cmd_reparse_profiles(args):
+    """Re-ingest every stored profile page with the current parser."""
+    conn = db.connect(config.DB_PATH)
+    db.migrate(conn)
+    rows = conn.execute(
+        "SELECT ref_id, path FROM pages WHERE kind='profile' ORDER BY ref_id").fetchall()
+    with db.tx(conn):
+        for r in rows:
+            with gzip.open(r["path"], "rt", encoding="utf-8") as f:
+                ingest_profile(conn, f.read(), r["ref_id"])
+    print(f"re-ingested {len(rows)} profiles")
+
+
 def cmd_smoke(args):
     global SMOKE_BOARD, MAX_FETCHES
     import shutil
@@ -741,6 +755,7 @@ def main():
 
     q = sub.add_parser("queue-profiles")
     q.add_argument("--top", type=int, default=3000)
+    sub.add_parser("reparse-profiles")
 
     args = ap.parse_args()
     if args.cmd == "init":
@@ -753,6 +768,8 @@ def main():
         cmd_smoke(args)
     elif args.cmd == "queue-profiles":
         cmd_queue_profiles(args)
+    elif args.cmd == "reparse-profiles":
+        cmd_reparse_profiles(args)
 
 
 if __name__ == "__main__":

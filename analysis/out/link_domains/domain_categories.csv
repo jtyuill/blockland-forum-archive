@@ -1,0 +1,151 @@
+rank,domain,links,share_of_links,category,tag
+1,youtube.com,206559,0.3019493191635542,video,hand
+2,mediafire.com,21390,0.031268044175796865,file host,hand
+3,imgur.com,20512,0.029984577939875894,image host,hand
+4,wikipedia.org,20425,0.029857400761601264,wiki/reference,hand
+5,imageshack.us,17862,0.026110790325763612,image host,hand
+6,steamcommunity.com,16858,0.02464313645234145,gaming,hand
+7,youtu.be,14361,0.020993005255194895,video,hand
+8,returntoblockland.com,11556,0.016892637610823217,Blockland ecosystem,hand
+9,newegg.com,10587,0.015476146970040273,shopping,hand
+10,photobucket.com,9430,0.013784836679652383,image host,hand
+11,google.com,8090,0.01182601577289372,other (tagged),hand
+12,dropbox.com,8021,0.011725151114262117,file host,hand
+13,soundcloud.com,6089,0.008900940672577238,audio,hand
+14,steampowered.com,5598,0.00818319360898134,gaming,hand
+15,wikia.com,4705,0.006877800273357843,wiki/reference,hand
+16,pcpartpicker.com,4699,0.006869029433476834,shopping,hand
+17,tumblr.com,4533,0.006626369530102254,social/forums,hand
+18,vocaroo.com,4500,0.006578129910756704,audio,hand
+19,twitter.com,4464,0.0065255048714706505,social/forums,hand
+20,deviantart.com,4450,0.006505039578414963,social/forums,hand
+21,blockland.us,4372,0.0063910186599618465,Blockland ecosystem,hand
+22,puu.sh,3469,0.005071007257870001,image host,hand
+23,amazon.com,3430,0.005013996798643444,shopping,hand
+24,reddit.com,3272,0.0047830313484435415,social/forums,hand
+25,p3d.in,2724,0.003981961305978058,other (tagged),hand
+26,dropboxusercontent.com,2604,0.0038065445083578795,file host,hand
+27,tinypic.com,2351,0.003436707426708669,image host,hand
+28,thebest404pageever.com,2305,0.0033694643209542675,other (tagged),hand
+29,minecraftforum.net,2214,0.0032364399160922986,social/forums,hand
+30,speedtest.net,2159,0.003156040550516383,other (tagged),hand
+31,mrdictionary.net,2023,0.0029572348465468474,other (tagged),hand
+32,teamfortress.com,1907,0.002787665275514008,gaming,hand
+33,flickr.com,1821,0.002661949903886213,image host,hand
+34,twitch.tv,1636,0.0023915156742217707,video,hand
+35,github.com,1589,0.002322810761820534,code/paste,hand
+36,minecraft.net,1571,0.0022964982421775073,gaming,hand
+37,facebook.com,1569,0.0022935746288838374,social/forums,hand
+38,pastebin.com,1520,0.002221946103188931,code/paste,hand
+39,deviantart.net,1497,0.0021883245503117304,image host,hand
+40,livestream.com,1443,0.00210938699138265,video,hand
+41,newgrounds.com,1417,0.0020713800185649446,video,hand
+42,tf2items.com,1351,0.001974900779873846,gaming,hand
+43,blocklandglass.com,1351,0.001974900779873846,Blockland ecosystem,hand
+44,bandcamp.com,1321,0.0019310465804688013,audio,hand
+45,blogspot.com,1266,0.0018506472148928862,social/forums,hand
+46,garrysmod.org,1206,0.0017629388160827967,gaming,hand
+47,leopard.hosting,1165,0.0017030047435625689,file host,hand
+48,beepbox.co,1154,0.0016869248704473858,audio,hand
+49,gyazo.com,1151,0.0016825394505068814,image host,hand
+50,z0r.de,1140,0.0016664595773916984,video,hand
+51,daprogs.com,1099,0.0016065255048714707,Blockland ecosystem,hand
+52,tinyurl.com,1074,0.0015699803387006,other (tagged),hand
+53,lmgtfy.com,1061,0.0015509768522917473,other (tagged),hand
+54,furaffinity.net,1050,0.0015348969791765643,social/forums,hand
+55,yahoo.com,1012,0.001479348326596841,other (tagged),hand
+56,urbandictionary.com,1001,0.001463268453481658,wiki/reference,hand
+57,swololol.com,931,0.0013609419882032203,file host,hand
+58,cnn.com,894,0.0013068551422703318,news,hand
+59,wikimedia.org,843,0.0012323030032817559,wiki/reference,hand
+60,badspot.us,833,0.0012176849368134078,Blockland ecosystem,hand
+61,discord.gg,833,0.0012176849368134078,social/forums,hand
+62,hostr.co,830,0.0012132995168729031,file host,hand
+63,host22.com,830,0.0012132995168729031,other (tagged),hand
+64,pecon.us,815,0.001191372417170381,file host,hand
+65,tvtropes.org,815,0.001191372417170381,wiki/reference,hand
+66,goo.gl,796,0.0011635980908805193,other (tagged),hand
+67,webs.com,785,0.001147518217765336,other (tagged),hand
+68,ebay.com,776,0.0011343619579438228,shopping,hand
+69,scp-wiki.net,751,0.0010978167917729523,wiki/reference,hand
+70,microsoft.com,740,0.0010817369186577692,other (tagged),hand
+71,wimp.com,739,0.0010802751120109343,video,hand
+72,wordpress.com,734,0.0010729660787767601,social/forums,hand
+73,equestriadaily.com,719,0.001051038979074238,other (tagged),hand
+74,dataorb.net,703,0.0010276500727248808,Blockland ecosystem,hand
+75,apple.com,683,0.0009984139397881842,other (tagged),hand
+76,bit.ly,675,0.0009867194866135056,other (tagged),hand
+77,garagegames.com,650,0.000950174320442635,gaming,hand
+78,googlefight.com,647,0.0009457889005021306,other (tagged),hand
+79,lolbot.net,641,0.0009370180606211217,other (tagged),hand
+80,imdb.com,627,0.0009165527675654341,wiki/reference,hand
+81,discordapp.com,624,0.0009121673476249297,image host,rule
+82,kongregate.com,622,0.00090924373433126,gaming,hand
+83,kotaku.com,599,0.0008756221814540591,gaming,hand
+84,kalphiter.com,585,0.0008551568883983715,Blockland ecosystem,hand
+85,archive.org,583,0.0008522332751047019,wiki/reference,hand
+86,airsoftgi.com,579,0.0008463860485173626,shopping,hand
+87,tf2outpost.com,572,0.0008361534019895189,gaming,hand
+88,nytimes.com,569,0.0008317679820490143,news,hand
+89,pandyland.net,561,0.0008200735288743358,other (tagged),hand
+90,thinkgeek.com,548,0.0008010700424654831,shopping,hand
+91,gfycat.com,548,0.0008010700424654831,image host,hand
+92,weebly.com,547,0.0007996082358186483,other (tagged),hand
+93,spotify.com,544,0.0007952228158781439,audio,hand
+94,portforward.com,534,0.0007806047494097956,other (tagged),hand
+95,filefront.com,534,0.0007806047494097956,file host,hand
+96,nocookie.net,521,0.0007616012630009428,wiki/reference,hand
+97,servimg.com,509,0.000744059583238925,image host,hand
+98,postimg.org,503,0.0007352887433579161,image host,hand
+99,facepunch.com,499,0.0007294415167705768,social/forums,hand
+100,ign.com,494,0.0007221324835364027,gaming,hand
+101,nexusmods.com,493,0.0007206706768895678,gaming,hand
+102,playstarbound.com,490,0.0007162852569490634,gaming,hand
+103,localhostr.com,490,0.0007162852569490634,file host,hand
+104,moddb.com,484,0.0007075144170680544,gaming,hand
+105,ytmnd.com,478,0.0006987435771870455,video,hand
+106,knowyourmeme.com,478,0.0006987435771870455,wiki/reference,hand
+107,dynablox.com,457,0.0006680456376035142,gaming,hand
+108,bitbucket.org,454,0.0006636602176630097,code/paste,hand
+109,tf2b.com,448,0.0006548893777820007,gaming,hand
+110,shamchat.com,448,0.0006548893777820007,social/forums,hand
+111,washingtonpost.com,447,0.0006534275711351659,news,hand
+112,explosm.net,439,0.0006417331179604873,other (tagged),hand
+113,minecraftwiki.net,438,0.0006402713113136526,wiki/reference,hand
+114,myanimelist.net,437,0.0006388095046668177,wiki/reference,hand
+115,sourceforge.net,420,0.0006139587916706257,code/paste,hand
+116,leagueoflegends.com,418,0.0006110351783769561,gaming,hand
+117,lego.com,417,0.0006095733717301213,shopping,hand
+118,prntscr.com,417,0.0006095733717301213,image host,hand
+119,tigerdirect.com,404,0.0005905698853212685,shopping,hand
+120,epicmafia.com,401,0.0005861844653807641,gaming,hand
+121,bbc.com,400,0.0005847226587339293,news,hand
+122,omegle.com,399,0.0005832608520870944,social/forums,hand
+123,roblox.com,398,0.0005817990454402597,gaming,hand
+124,reference.com,397,0.0005803372387934248,wiki/reference,hand
+125,mspaintadventures.com,396,0.00057887543214659,other (tagged),hand
+126,tinychat.com,395,0.0005774136254997551,social/forums,hand
+127,kickstarter.com,393,0.0005744900122060855,shopping,hand
+128,battlefield.com,391,0.0005715663989124158,gaming,hand
+129,bestbuy.com,383,0.0005598719457377372,shopping,hand
+130,ppy.sh,381,0.0005569483324440676,gaming,hand
+131,pcgamer.com,379,0.0005540247191503979,gaming,hand
+132,blender.org,377,0.0005511011058567284,other (tagged),hand
+133,github.io,372,0.0005437920726225542,code/paste,hand
+134,craigslist.org,368,0.0005379448460352149,shopping,hand
+135,vimeo.com,365,0.0005335594260947105,video,hand
+136,battle.net,364,0.0005320976194478756,gaming,hand
+137,msn.com,361,0.0005277121995073712,other (tagged),hand
+138,anyhub.net,360,0.0005262503928605363,file host,hand
+139,wizards.com,358,0.0005233267795668666,gaming,hand
+140,bbc.co.uk,357,0.0005218649729200319,news,hand
+141,justin.tv,357,0.0005218649729200319,video,hand
+142,scatteredspace.com,357,0.0005218649729200319,other (tagged),hand
+143,theguardian.com,353,0.0005160177463326926,news,hand
+144,justfilehosting.space,346,0.0005057850998048488,file host,hand
+145,totaljerkface.com,345,0.000504323293158014,gaming,hand
+146,shapewright.com,340,0.0004970142599238399,gaming,hand
+147,huffingtonpost.com,339,0.000495552453277005,news,hand
+148,foxnews.com,338,0.0004940906466301702,news,hand
+149,majhost.com,334,0.00048824342004283094,image host,hand
+150,newegg.ca,333,0.0004867816133959961,shopping,hand

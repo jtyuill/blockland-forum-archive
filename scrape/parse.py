@@ -259,7 +259,10 @@ def _extract_links(inner) -> list[str]:
 
 def parse_topic_page(page: str, topic_id: int) -> dict[str, Any]:
     tree = doc(page)
-    h3 = x1(tree, ".//div[contains(@class,'cat_bar')]//h3")
+    # Poll topics carry an extra cat_bar whose h3 is just "Poll"; the topic
+    # header is the one reading "Author Topic: ... (Read N times)".
+    h3s = xall(tree, ".//div[contains(@class,'cat_bar')]//h3")
+    h3 = next((e for e in h3s if "Topic:" in e.text_content()), h3s[0] if h3s else None)
     title = ""
     views = None
     if h3 is not None:
@@ -403,8 +406,10 @@ def parse_profile(page: str, member_id: int) -> dict[str, Any]:
 
     if "Posts" in fields:
         out["posts"] = _int(fields["Posts"])
-    if "Blockland ID" in fields:
-        out["blockland_id"] = _int(fields["Blockland ID"])
+    # "-1" means the member never linked a game account (Badspot's is 0).
+    bl_id = re.fullmatch(r"-?\d+", fields.get("Blockland ID", ""))
+    if bl_id and int(bl_id.group()) >= 0:
+        out["blockland_id"] = int(bl_id.group())
     for key, col in (("Date Registered", "joined"), ("Last Active", "last_active")):
         if key in fields:
             # "Today at ..." / "Yesterday at ..." are relative; keep the raw text.
