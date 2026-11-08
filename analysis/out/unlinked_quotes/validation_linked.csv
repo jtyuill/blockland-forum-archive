@@ -1,0 +1,5 @@
+tier,correct_post,ambiguous,n
+exact_any,False,False,1
+exact_topic,True,False,49108
+time_topic,True,False,890
+unmatched_no_post_at_time,False,False,1

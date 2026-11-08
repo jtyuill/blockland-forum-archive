@@ -5,3 +5,5 @@ logs/
 progress.json
 # regenerable analysis caches (text_over_time --reuse)
 analysis/out/**/*.parquet
+# slide-size figures, redrawn by course/build_slides.py
+course/slide_figs/

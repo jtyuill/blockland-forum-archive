@@ -11,7 +11,8 @@ An edge *src → dst* means post *src* contains an SMF quote header that links t
 - **PageRank adds people who are quoted by the well-connected.** 5 of the PageRank top 25 are not among the 25 most-quoted: Badspot (#9, 6,584 posts, 8,780 quotes received), Otis Da HousKat (#16, 19,321 posts, 11,212 quotes received), General Nick (#20, 21,347 posts, 9,421 quotes received), tails (#23, 24,537 posts, 9,789 quotes received), Conan (#24, 26,390 posts, 11,055 quotes received).
 - **One connected conversation with a huge dense core.** The giant weak component holds 100.0% of members and the giant strong component 73.7%; reciprocity is 0.614 (share of member pairs quoted in both directions) and 0.666 weighted. The innermost k-core (k = 315) has 707 members (4.9%) who receive 62.8% of all quotes.
 - **Communities are cohorts of an era first, board cultures second.** Louvain (resolution 1.0) finds 5 communities (modularity 0.346), 4 with ≥50 members, whose posts cluster in successive periods: C0 5,485 members, 2008–2012; C1 4,008 members, 2013–2017; C2 2,834 members, 2010–2013; C3 2,062 members, 2011–2014. At resolution 2.0 (24 communities, modularity 0.274) the 8 largest (83.3% of members) also separate by board (most over-represented board with ≥5% of the members' posts): C0 2007–2011, Clan Discussion 6% (×2.0); C1 2013–2018, Forum Games 10% (×1.5); C2 2009–2011, Clan Discussion 7% (×2.4); C3 2010–2013, Modification Help 11% (×3.9); C4 2011–2016, Modification Help 11% (×3.9); C5 2013–2015, Off Topic 58% (×1.3); C6 2010–2012, Games 18% (×1.6); C7 2011–2013, General Discussion 10% (×1.5).
-- **The network shrank but stayed one piece.** The yearly graph peaked at 4,293 members and 217,130 pairs in 2010; in 2026 it had 85 members and 513 pairs. Every year's graph has a giant weak component of ≥97.1% of its nodes. Mean out-degree fell from 50.6 to 6.0 while density rose from 1.18e-02 to 7.18e-02 (smaller graph). Mean clustering peaked at 0.517 (2012) and fell to 0.259 (2024); reciprocity peaked at 0.622 (2012), fell to 0.454 (2024) and was 0.608 in 2026.
+- **The network shrank but stayed one piece.** The yearly graph peaked at 4,294 members and 217,190 pairs in 2010; in 2026 it had 85 members and 513 pairs. Every year's graph has a giant weak component of ≥97.1% of its nodes. Mean out-degree fell from 50.6 to 6.0 while density rose from 1.18e-02 to 7.18e-02 (smaller graph). Mean clustering peaked at 0.517 (2012) and fell to 0.259 (2024); reciprocity peaked at 0.622 (2012), fell to 0.454 (2024) and was 0.608 in 2026.
+- **What share came from the top 1%.** In 2010, the year with most active posters (4,830), the top 1% (48 posters) wrote 26.2% of posts and the top 1% of quoted members (41 of 4,147) received 26.4% of quotes. In 2026 (103 active posters) the top 1% (1) wrote 22.3% and the top 1% of quoted members (1) received 8.8%. In years with ≥1,000 active posters the posts share ranged 16.6% (2013) to 26.9% (2017) and the quotes-received share 13.5% (2007) to 26.6% (2017). Gini of posts per poster: 0.872 (2010) vs 0.757 (2026); of quotes received: 0.859 vs 0.660. Yearly graphs include 1,374 unlinked quote headers matched to a post by author and time (0.033% of yearly-graph links).
 - **Cross-board quoting is rare and runs through Drama.** 25,580 links (0.6%) cross boards; Drama is the source of 58.8% of them. Largest flows: Drama → Off Topic 7,772; Drama → General Discussion 1,753; Off Topic → Drama 1,572.
 
 ## Method and data caveats
@@ -19,7 +20,8 @@ An edge *src → dst* means post *src* contains an SMF quote header that links t
 - `quote_edges` has 4,432,986 rows. Dropped: 397 rows where a post links to itself, and 53,277 repeat links (the same post quoting the same post twice). Unit of analysis: 4,379,312 distinct (quoting post, quoted post) links.
 - 6,879 links point to posts not in the archive (deleted or not crawled); they count for volume but have no board/topic/lag/author. 751 more point to guest/deleted-author posts and 858 come from such posts.
 - Nested quotes: the scraper records every quote header in a post, including quotes inside quotes. A link src → A is flagged *nested* when src also quotes some post B that itself quotes A. 75,486 links (1.7%) are flagged; they count for volume but are excluded from the member graphs, so an edge means a member quoted someone directly.
-- Only quote headers carrying a message link are edges. 98.4% of all quote headers in archived posts carry a link (lowest 92.0% in 2005; `quote_header_coverage.csv`), so the network covers nearly all quoting, slightly less in the first years.
+- Only quote headers carrying a message link are edges of the all-time graph. 98.4% of all quote headers in archived posts carry a link (lowest 92.0% in 2005; `quote_header_coverage.csv`), so the network covers nearly all quoting, slightly less in the first years.
+- Yearly graphs (section 4) add unlinked quote headers matched to an archived post by author name and timestamp (`data/derived/unlinked_quotes.db`, `analysis/unlinked_quotes.py`): 71,960 unlinked headers, 2,147 matched to a post; 1,374 are top-level quotes between known distinct authors not already linked (147 duplicates of a linked pair dropped). They are 0.033% of yearly-graph links, at most 0.9% (2005).
 - Lag = quoting post time − quoted post time (forum-local timestamps). 6,593 links where the quoted post is *later* than the quoting post (clock bugs, merged topics) are excluded from lag statistics; 4,365,840 links remain. Year = year of the quoting post; posts dated before 2005-10-01 are excluded from time series.
 - Board = the board where the post sits now (after topic moves). Archive coverage is 98.8% of the forum's own post counter; 2005 covers Oct–Dec only and 2026 runs to the crawl date.
 - Member graph: directed, weighted by number of quote links, self-loops and unknown authors removed. Degree = distinct partners; strength = quote links. PageRank: α = 0.85 on the weighted graph. k-core and clustering use the undirected simple graph. Mean clustering is computed on a random sample of 3,000 nodes when a graph is larger (seed 42). Louvain: `networkx.community.louvain_communities(weight='weight', seed=42, resolution=r)` on the undirected graph whose weight is the sum of both directions, for r in [1.0, 1.5, 2.0, 3.0].
@@ -210,32 +212,63 @@ Per-member metrics with both community labels: `member_metrics.csv`.
 
 ![yearly](yearly_network.png)
 
-| year | active_members | nodes | node_share_of_active | edges | quote_links | density | mean_degree | giant_wcc_share | mean_clustering | reciprocity |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 2005 | 200 | 115 | 57.5% | 275 | 343 | 2.10e-02 | 2.4 | 100.0% | 0.158 | 0.153 |
-| 2006 | 553 | 394 | 71.2% | 3,425 | 5,641 | 2.21e-02 | 8.7 | 100.0% | 0.378 | 0.401 |
-| 2007 | 1,045 | 799 | 76.5% | 11,370 | 19,054 | 1.78e-02 | 14.2 | 100.0% | 0.394 | 0.386 |
-| 2008 | 2,897 | 2,371 | 81.8% | 56,715 | 113,738 | 1.01e-02 | 23.9 | 100.0% | 0.430 | 0.445 |
-| 2009 | 4,323 | 3,768 | 87.2% | 140,052 | 333,311 | 9.87e-03 | 37.2 | 99.9% | 0.472 | 0.517 |
-| 2010 | 4,830 | 4,293 | 88.9% | 217,130 | 603,793 | 1.18e-02 | 50.6 | 100.0% | 0.472 | 0.550 |
-| 2011 | 4,263 | 3,771 | 88.5% | 220,866 | 699,316 | 1.55e-02 | 58.6 | 99.9% | 0.485 | 0.610 |
-| 2012 | 3,130 | 2,891 | 92.4% | 223,416 | 680,566 | 2.67e-02 | 77.3 | 100.0% | 0.517 | 0.622 |
-| 2013 | 2,925 | 2,697 | 92.2% | 174,630 | 440,928 | 2.40e-02 | 64.7 | 100.0% | 0.478 | 0.593 |
-| 2014 | 3,098 | 2,796 | 90.3% | 156,663 | 411,015 | 2.00e-02 | 56.0 | 100.0% | 0.465 | 0.586 |
-| 2015 | 2,548 | 2,321 | 91.1% | 119,727 | 322,130 | 2.22e-02 | 51.6 | 100.0% | 0.467 | 0.586 |
-| 2016 | 2,208 | 1,982 | 89.8% | 91,686 | 272,426 | 2.34e-02 | 46.3 | 100.0% | 0.491 | 0.589 |
-| 2017 | 1,785 | 1,588 | 89.0% | 53,223 | 171,988 | 2.11e-02 | 33.5 | 100.0% | 0.479 | 0.579 |
-| 2018 | 1,295 | 1,128 | 87.1% | 28,424 | 81,648 | 2.24e-02 | 25.2 | 99.8% | 0.451 | 0.562 |
-| 2019 | 858 | 682 | 79.5% | 9,925 | 23,043 | 2.14e-02 | 14.6 | 99.1% | 0.418 | 0.527 |
-| 2020 | 709 | 571 | 80.5% | 6,948 | 14,501 | 2.13e-02 | 12.2 | 100.0% | 0.352 | 0.507 |
-| 2021 | 411 | 343 | 83.5% | 2,553 | 4,996 | 2.18e-02 | 7.4 | 98.0% | 0.351 | 0.506 |
-| 2022 | 342 | 264 | 77.2% | 1,736 | 2,925 | 2.50e-02 | 6.6 | 99.2% | 0.317 | 0.472 |
-| 2023 | 295 | 231 | 78.3% | 1,393 | 2,267 | 2.62e-02 | 6.0 | 99.1% | 0.307 | 0.468 |
-| 2024 | 196 | 140 | 71.4% | 608 | 886 | 3.12e-02 | 4.3 | 97.1% | 0.259 | 0.454 |
-| 2025 | 129 | 87 | 67.4% | 433 | 760 | 5.79e-02 | 5.0 | 100.0% | 0.344 | 0.508 |
-| 2026 | 103 | 85 | 82.5% | 513 | 1,114 | 7.18e-02 | 6.0 | 100.0% | 0.418 | 0.608 |
+![top 1%](top1pct_shares.png)
 
-One directed graph per calendar year of the quoting post. Clustering on a sample of 3,000 nodes in years with more nodes. Full table incl. strong-component share and weighted reciprocity: `yearly_network.csv`.
+Structure (`unlinked_links` = matched unlinked quotes included in `quote_links`):
+
+| year | active_members | nodes | node_share_of_active | edges | quote_links | unlinked_links | density | mean_degree | giant_wcc_share | giant_scc_share | mean_clustering | reciprocity |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2005 | 200 | 116 | 58.0% | 277 | 346 | 3 | 2.08e-02 | 2.4 | 100.0% | 37.9% | 0.155 | 0.152 |
+| 2006 | 553 | 394 | 71.2% | 3,430 | 5,654 | 13 | 2.22e-02 | 8.7 | 100.0% | 65.7% | 0.379 | 0.402 |
+| 2007 | 1,045 | 799 | 76.5% | 11,397 | 19,108 | 54 | 1.79e-02 | 14.3 | 100.0% | 63.0% | 0.394 | 0.386 |
+| 2008 | 2,897 | 2,372 | 81.9% | 56,750 | 113,843 | 105 | 1.01e-02 | 23.9 | 100.0% | 65.0% | 0.430 | 0.445 |
+| 2009 | 4,323 | 3,768 | 87.2% | 140,139 | 333,556 | 245 | 9.87e-03 | 37.2 | 99.9% | 67.0% | 0.472 | 0.517 |
+| 2010 | 4,830 | 4,294 | 88.9% | 217,190 | 604,022 | 229 | 1.18e-02 | 50.6 | 100.0% | 70.5% | 0.469 | 0.550 |
+| 2011 | 4,263 | 3,771 | 88.5% | 220,919 | 699,609 | 293 | 1.55e-02 | 58.6 | 99.9% | 73.3% | 0.485 | 0.611 |
+| 2012 | 3,130 | 2,892 | 92.4% | 223,450 | 680,712 | 146 | 2.67e-02 | 77.3 | 100.0% | 78.5% | 0.517 | 0.622 |
+| 2013 | 2,925 | 2,697 | 92.2% | 174,655 | 441,016 | 88 | 2.40e-02 | 64.8 | 100.0% | 79.7% | 0.478 | 0.593 |
+| 2014 | 3,098 | 2,798 | 90.3% | 156,685 | 411,092 | 77 | 2.00e-02 | 56.0 | 100.0% | 77.5% | 0.465 | 0.586 |
+| 2015 | 2,548 | 2,321 | 91.1% | 119,749 | 322,189 | 59 | 2.22e-02 | 51.6 | 100.0% | 78.7% | 0.467 | 0.586 |
+| 2016 | 2,208 | 1,982 | 89.8% | 91,695 | 272,457 | 31 | 2.34e-02 | 46.3 | 100.0% | 78.9% | 0.491 | 0.589 |
+| 2017 | 1,785 | 1,588 | 89.0% | 53,225 | 171,999 | 11 | 2.11e-02 | 33.5 | 100.0% | 74.9% | 0.479 | 0.579 |
+| 2018 | 1,295 | 1,129 | 87.2% | 28,426 | 81,657 | 9 | 2.23e-02 | 25.2 | 99.8% | 74.8% | 0.451 | 0.562 |
+| 2019 | 858 | 682 | 79.5% | 9,925 | 23,044 | 1 | 2.14e-02 | 14.6 | 99.1% | 69.8% | 0.418 | 0.527 |
+| 2020 | 709 | 571 | 80.5% | 6,950 | 14,504 | 3 | 2.14e-02 | 12.2 | 100.0% | 69.0% | 0.352 | 0.506 |
+| 2021 | 411 | 343 | 83.5% | 2,555 | 5,000 | 4 | 2.18e-02 | 7.4 | 98.0% | 65.0% | 0.351 | 0.507 |
+| 2022 | 342 | 264 | 77.2% | 1,736 | 2,926 | 1 | 2.50e-02 | 6.6 | 99.2% | 64.0% | 0.317 | 0.472 |
+| 2023 | 295 | 232 | 78.6% | 1,394 | 2,269 | 2 | 2.60e-02 | 6.0 | 99.1% | 60.3% | 0.305 | 0.468 |
+| 2024 | 196 | 140 | 71.4% | 608 | 886 | 0 | 3.12e-02 | 4.3 | 97.1% | 61.4% | 0.259 | 0.454 |
+| 2025 | 129 | 87 | 67.4% | 433 | 760 | 0 | 5.79e-02 | 5.0 | 100.0% | 59.8% | 0.344 | 0.508 |
+| 2026 | 103 | 85 | 82.5% | 513 | 1,114 | 0 | 7.18e-02 | 6.0 | 100.0% | 70.6% | 0.418 | 0.608 |
+
+Concentration:
+
+| year | posts | active_members | top1pct_posters | top1pct_posts_share | gini_posts | quoted_members | top1pct_quoted | top1pct_quotes_received_share | gini_quotes_received |
+|---|---|---|---|---|---|---|---|---|---|
+| 2005 | 2,786 | 200 | 2 | 13.5% | 0.694 | 99 | 1 | 9.5% | 0.529 |
+| 2006 | 37,766 | 553 | 5 | 16.1% | 0.799 | 350 | 3 | 11.1% | 0.696 |
+| 2007 | 107,450 | 1,045 | 10 | 18.2% | 0.806 | 742 | 7 | 13.5% | 0.737 |
+| 2008 | 394,494 | 2,897 | 28 | 23.9% | 0.849 | 2,266 | 22 | 22.9% | 0.820 |
+| 2009 | 838,726 | 4,323 | 43 | 26.1% | 0.868 | 3,653 | 36 | 25.7% | 0.851 |
+| 2010 | 1,353,891 | 4,830 | 48 | 26.2% | 0.872 | 4,147 | 41 | 26.4% | 0.859 |
+| 2011 | 1,499,624 | 4,263 | 42 | 23.3% | 0.872 | 3,652 | 36 | 24.5% | 0.862 |
+| 2012 | 1,457,696 | 3,130 | 31 | 17.9% | 0.831 | 2,806 | 28 | 18.7% | 0.821 |
+| 2013 | 941,989 | 2,925 | 29 | 16.6% | 0.817 | 2,615 | 26 | 16.4% | 0.801 |
+| 2014 | 902,348 | 3,098 | 30 | 20.9% | 0.843 | 2,691 | 26 | 20.0% | 0.825 |
+| 2015 | 710,343 | 2,548 | 25 | 19.6% | 0.838 | 2,233 | 22 | 20.1% | 0.825 |
+| 2016 | 584,985 | 2,208 | 22 | 23.4% | 0.843 | 1,896 | 18 | 22.3% | 0.833 |
+| 2017 | 374,705 | 1,785 | 17 | 26.9% | 0.860 | 1,479 | 14 | 26.6% | 0.850 |
+| 2018 | 193,368 | 1,295 | 12 | 21.1% | 0.848 | 1,049 | 10 | 21.2% | 0.832 |
+| 2019 | 61,510 | 858 | 8 | 20.0% | 0.839 | 608 | 6 | 18.3% | 0.805 |
+| 2020 | 38,132 | 709 | 7 | 18.1% | 0.818 | 511 | 5 | 17.2% | 0.780 |
+| 2021 | 13,385 | 411 | 4 | 18.3% | 0.804 | 295 | 2 | 9.6% | 0.750 |
+| 2022 | 7,212 | 342 | 3 | 11.7% | 0.766 | 229 | 2 | 10.4% | 0.712 |
+| 2023 | 4,664 | 295 | 2 | 10.7% | 0.752 | 203 | 2 | 9.4% | 0.691 |
+| 2024 | 2,565 | 196 | 1 | 7.3% | 0.722 | 122 | 1 | 8.4% | 0.629 |
+| 2025 | 1,937 | 129 | 1 | 6.5% | 0.720 | 75 | 1 | 10.5% | 0.652 |
+| 2026 | 2,994 | 103 | 1 | 22.3% | 0.757 | 77 | 1 | 8.8% | 0.660 |
+
+One directed graph per calendar year of the quoting post (linked quotes plus matched unlinked quotes; self-quotes, unknown authors and nested quotes excluded). `active_members` = members with ≥1 post that year (guest posts excluded), `nodes` = members in that year's quote graph. Top 1% = the ⌊n/100⌋ (at least 1) members with most posts (share of all the year's posts) or most quotes received (share of quotes received, among members quoted that year). Clustering on a sample of 3,000 nodes in years with more nodes. Full table incl. weighted reciprocity: `yearly_network.csv`.
 
 ## 5. Board-to-board flow
 
@@ -289,4 +322,4 @@ Matrix: `board_flow_matrix.csv`; all pairs: `board_flow_pairs.csv`; per board: `
 
 ## Run
 
-Runtime 214 s, peak RSS 1292 MB.
+Runtime 264 s, peak RSS 1280 MB.

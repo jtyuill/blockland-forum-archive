@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import results  # noqa: E402
 from sanitize import sanitize, url_label  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -199,6 +200,7 @@ def page(title, body, *, q="", elapsed=None, images=False):
 <header class="top">
  <div class="wrap">
   <a class="brand" href="/">Blockland Forums <span>archive</span></a>
+  <nav class="topnav"><a href="/">Boards</a><a href="/results/">Results</a></nav>
   <form class="qs" action="/search" method="get" role="search">
    <input type="search" name="q" value="{h(q)}" placeholder="Search posts" aria-label="Search posts">
    <button>Search</button>
@@ -687,10 +689,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
-        img_src = "'self' data: http: https:" if images else "'self' data:"
-        self.send_header("Content-Security-Policy",
-                         f"default-src 'none'; style-src 'self' 'unsafe-inline'; img-src {img_src}; "
-                         "form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+        if ctype.startswith("text/html"):  # a CSP on a PDF would stop the browser's viewer
+            img_src = "'self' data: http: https:" if images else "'self' data:"
+            self.send_header("Content-Security-Policy",
+                             f"default-src 'none'; style-src 'self' 'unsafe-inline'; img-src {img_src}; "
+                             "form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
         for k, v in headers:
@@ -709,6 +712,8 @@ class Handler(BaseHTTPRequestHandler):
         images = params.get("images") == "1"
         if u.path.startswith("/static/"):
             return self.static(u.path[len("/static/"):])
+        if u.path == "/results" or u.path.startswith("/results/"):
+            return self.results(u.path)
         for rx, name in ROUTES:
             m = rx.match(u.path)
             if m:
@@ -747,6 +752,34 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(404, "not found", "text/plain")
         ctype = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
         self.send(200, p.read_bytes(), ctype, headers=[("Cache-Control", "max-age=300")])
+
+    def results(self, path):
+        """Final report, analysis reports and their figures/tables (no database access)."""
+        parts = path.split("/")[2:]  # "/results/<name>/<file>" -> [<name>, <file>]
+        if path == "/results":
+            return self.send(301, "", headers=[("Location", "/results/")])
+        if len(parts) == 1 and parts[0] == "":
+            name = ""
+        elif parts == ["report.pdf"]:
+            got = results.report_pdf()
+            if not got:
+                return self.send(404, page("Not found", "<h1>Not found</h1>"))
+            return self.send(200, got[0], got[1])
+        elif len(parts) == 1:
+            return self.send(301, "", headers=[("Location", path + "/")])
+        elif len(parts) == 2 and parts[1] == "":
+            name = parts[0]
+        elif len(parts) == 2:
+            got = results.asset(parts[0], parts[1])
+            if not got:
+                return self.send(404, page("Not found", "<h1>Not found</h1>"))
+            return self.send(200, got[0], got[1], headers=[("Cache-Control", "max-age=300")])
+        else:
+            name = None
+        got = results.report_page(name) if name is not None else None
+        if not got:
+            return self.send(404, page("Not found", "<h1>Not found</h1><p>No such report.</p>"))
+        self.send(200, page(got[0], got[1]))
 
 
 def main():

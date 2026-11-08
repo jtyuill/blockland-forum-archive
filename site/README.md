@@ -49,6 +49,14 @@ Both databases are opened with `mode=ro`; the app never writes.
 | `/msg/<id>` | redirects to the topic page holding that post (`/topic/T?page=P#msgID`); quote headers and forum-internal links point here |
 | `/member/<id>?page=N` | profile fields (once the profile crawl has fetched them), archived post count, first/last post, posts newest first |
 | `/search?q=&board=&from=&to=&author=&sort=rank\|new\|old&page=N` | FTS5 search with highlighted snippets and title matches |
+| `/results/` | the final report (`course/report.md`), with a link to `course/report.pdf` at `/results/report.pdf` |
+| `/results/<name>/` | `analysis/out/<name>/report.md` for each analysis, and `/results/integrity/` for the audit |
+| `/results/<name>/<file>` | that analysis's figures (PNG) and tables (CSV) |
+
+The results pages need no database: `site/results.py` renders the reports' Markdown subset
+(headings, paragraphs, nested lists, pipe tables, code, images, links, emphasis) after
+HTML-escaping it, and serves only `.png/.csv/.md/.txt/.json` files directly inside an
+`analysis/out/<name>/` directory.
 
 Search accepts FTS5 syntax: `"exact phrase"`, `brick*`, `A OR B`, `A NOT B`, `NEAR(a b, 5)`.
 Input that is not valid FTS5 (an apostrophe, `http://…`) is retried with each word quoted and a
@@ -64,8 +72,8 @@ iframes, objects, embeds and every `on*` attribute are removed, `javascript:`/`d
 dropped, and tag nesting is balanced. Remote images (including smileys and avatars, which are
 hosted on forum.blockland.us) are **not loaded** by default: each `<img>` becomes a text link.
 Add `?images=1` to a page (or use its "Show remote images" link) to load them on that page only.
-A `Content-Security-Policy` header enforces this (`img-src 'self' data:` unless `images=1`) and
-`Referrer-Policy: no-referrer` is sent everywhere.
+A `Content-Security-Policy` header enforces this (`img-src 'self' data:` unless `images=1`) on
+every HTML page, and `Referrer-Policy: no-referrer` is sent everywhere.
 
 ## Performance notes
 

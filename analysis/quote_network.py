@@ -9,14 +9,18 @@ post `dst` (core.db quote_edges). The script studies:
      degree distributions, most-quoted members, top quoters, reciprocity,
      PageRank, weakly/strongly connected components, k-core
   3. Louvain communities on the undirected weighted member graph
-  4. how the network shrank: one graph per calendar year
+  4. how the network shrank: one graph per calendar year (active posters, graph
+     members, components, density, degree, clustering, reciprocity, and the
+     share of posts / quotes received by the top 1%), using linked quotes plus
+     unlinked quote headers matched to posts by analysis/unlinked_quotes.py
   5. board-to-board flow of cross-board quotes
 
 Usage:
   .venv/bin/python analysis/quote_network.py [--db data/derived/core.db]
-      [--forum data/forum.db] [--out analysis/out/quote_network]
+      [--forum data/forum.db] [--unlinked data/derived/unlinked_quotes.db]
+      [--out analysis/out/quote_network]
 
-Read-only on both databases. Peak RSS stays well below 2.5 GB: the 4.4M
+Read-only on all databases. Peak RSS stays well below 2.5 GB: the 4.4M
 edge rows are held as compact numpy arrays and member edges are aggregated
 before any graph is built; directed metrics use scipy.sparse.
 """
@@ -93,6 +97,34 @@ def load_edges(con: sqlite3.Connection) -> dict[str, np.ndarray]:
             parts[k].append(col.astype(dt) if dt is not np.float64 else col.copy())
         del a
     return {k: np.concatenate(v) for k, v in parts.items()}
+
+
+def load_unlinked(path: Path, linked_src: np.ndarray, linked_dst: np.ndarray) -> dict | None:
+    """Top-level unlinked quote headers matched to an archived post (analysis/unlinked_quotes.py),
+    restricted like the member graph (known distinct authors) and minus pairs already linked."""
+    if not path.exists():
+        return None
+    con = sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True)
+    rows = con.execute(
+        f"SELECT DISTINCT src_post, dst_post, src_author, dst_author, CAST(substr(src_at, 1, 4) AS INT) "
+        f"FROM unlinked_quote_edges WHERE dst_post IS NOT NULL AND depth = 0 AND src_post <> dst_post "
+        f"AND src_author IS NOT NULL AND dst_author IS NOT NULL AND src_author <> dst_author "
+        f"AND src_at >= '{FIRST_DAY}'").fetchall()
+    n_rows, n_matched = con.execute(
+        "SELECT count(*), sum(dst_post IS NOT NULL) FROM unlinked_quote_edges").fetchone()
+    con.close()
+    a = np.array(rows, dtype=np.int64).reshape(-1, 5)
+    dup = np.isin(a[:, 0] * 16_777_216 + a[:, 1], linked_src * 16_777_216 + linked_dst)
+    a = a[~dup]
+    return {"sa": a[:, 2], "da": a[:, 3], "year": a[:, 4], "rows": int(n_rows), "matched": int(n_matched),
+            "added": len(a), "dup_linked": int(dup.sum())}
+
+
+def top1_share(x: np.ndarray, total: float | None = None) -> tuple[float, int]:
+    """Share of `total` (default: sum of x) held by the top 1% of entries of x (at least one entry)."""
+    k = max(1, len(x) // 100)
+    s = np.sort(x)[::-1]
+    return float(s[:k].sum() / (total if total is not None else s.sum())), k
 
 
 def gini(x: np.ndarray) -> float:
@@ -186,6 +218,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--db", default="data/derived/core.db")
     ap.add_argument("--forum", default="data/forum.db")
+    ap.add_argument("--unlinked", default="data/derived/unlinked_quotes.db")
     ap.add_argument("--out", default="analysis/out/quote_network")
     args = ap.parse_args()
     t0 = time.time()
@@ -570,8 +603,18 @@ def main() -> None:
     # 4. Yearly graphs
     # ------------------------------------------------------------------ #
     log("4. yearly graphs")
-    ysrc, ydst = E["sa"][gmask], E["da"][gmask]
-    yyear = year[gmask]
+    U = load_unlinked(Path(args.unlinked), E["src_post"], E["dst_post"])
+    ysrc, ydst, yyear = E["sa"][gmask], E["da"][gmask], year[gmask]
+    y_unl = np.zeros(len(ysrc), dtype=bool)
+    if U is not None:
+        log(f"   + {U['added']:,} matched unlinked quote links from {args.unlinked}")
+        ysrc = np.concatenate([ysrc, U["sa"]])
+        ydst = np.concatenate([ydst, U["da"]])
+        yyear = np.concatenate([yyear, U["year"]])
+        y_unl = np.concatenate([y_unl, np.ones(U["added"], dtype=bool)])
+    else:
+        log(f"   {args.unlinked} not found: linked quotes only")
+    posts_by_year = {y: g_.n.to_numpy() for y, g_ in author_year.groupby("year")}
     yrows = []
     for y in years:
         m = yyear == y
@@ -584,19 +627,62 @@ def main() -> None:
         Dy = directed_metrics(iv[: len(k)], iv[len(k):], wy, ny)
         Gy = undirected_graph(Dy["A"])
         cl, cln = mean_clustering(Gy, rng)
+        recv = np.asarray(Dy["A"].sum(axis=0)).ravel()
+        recv = recv[recv > 0]
+        pc = posts_by_year[y]
+        p_share, p_k = top1_share(pc, float(yearly_posts.loc[y, "posts"]))
+        q_share, q_k = top1_share(recv)
         yrows.append({
-            "year": y, "active_members": int(yearly_posts.loc[y, "active_members"]), "nodes": ny,
+            "year": y, "posts": int(yearly_posts.loc[y, "posts"]),
+            "active_members": int(yearly_posts.loc[y, "active_members"]), "nodes": ny,
             "node_share_of_active": ny / yearly_posts.loc[y, "active_members"],
-            "edges": Dy["edges"], "quote_links": int(wy.sum()),
+            "edges": Dy["edges"], "quote_links": int(wy.sum()), "unlinked_links": int(y_unl[m].sum()),
             "density": Dy["edges"] / (ny * (ny - 1)) if ny > 1 else np.nan,
             "mean_degree": Dy["edges"] / ny,
             "giant_wcc_share": Dy["giant_wcc"] / ny, "giant_scc_share": Dy["giant_scc"] / ny,
             "mean_clustering": cl, "clustering_nodes": cln,
             "reciprocity": Dy["reciprocity"], "w_reciprocity": Dy["w_reciprocity"],
+            "top1pct_posters": p_k, "top1pct_posts_share": p_share, "gini_posts": gini(pc),
+            "quoted_members": len(recv), "top1pct_quoted": q_k, "top1pct_quotes_received_share": q_share,
+            "gini_quotes_received": gini(recv),
         })
         del Gy, Dy
     ynet = pd.DataFrame(yrows)
     ynet.to_csv(out / "yearly_network.csv", index=False)
+    unl = {"present": U is not None, "path": args.unlinked}
+    if U is not None:
+        unl.update({k_: U[k_] for k_ in ("rows", "matched", "added", "dup_linked")})
+        unl["share_of_links"] = ynet.unlinked_links.sum() / ynet.quote_links.sum()
+        unl["max_year_share"] = (ynet.unlinked_links / ynet.quote_links).max()
+        unl["max_year"] = int(ynet.loc[(ynet.unlinked_links / ynet.quote_links).idxmax(), "year"])
+
+    fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
+    axs[0].semilogy(ynet.year, ynet.active_members, marker="o", label="active posters (members with a post)")
+    axs[0].semilogy(ynet.year, ynet.nodes, marker="s", label="quote-graph members")
+    axs[0].semilogy(ynet.year, ynet.quoted_members, marker="^", label="members quoted at least once")
+    axs[0].set_title("people per year (log)")
+    axs[1].plot(ynet.year, 100 * ynet.top1pct_posts_share, marker="o", label="posts written by top 1% of posters")
+    axs[1].plot(ynet.year, 100 * ynet.top1pct_quotes_received_share, marker="s",
+                label="quotes received by top 1% of quoted members")
+    axs[1].set_ylabel("%")
+    axs[1].set_title("share held by the top 1%")
+    axs[2].plot(ynet.year, ynet.gini_posts, marker="o", label="posts per poster")
+    axs[2].plot(ynet.year, ynet.gini_quotes_received, marker="s", label="quotes received per quoted member")
+    axs[2].set_title("Gini coefficient")
+    for ax in axs:
+        ax.grid(alpha=0.3, which="both")
+        ax.set_xlabel("year")
+        ax.legend(fontsize=8)
+    pk_a = ynet.loc[ynet.active_members.idxmax()]
+    last_a = ynet.iloc[-1]
+    fig.suptitle(f"Top 1% of posters wrote {100 * pk_a.top1pct_posts_share:.0f}% of posts in {int(pk_a.year)} "
+                 f"({int(pk_a.active_members):,} active) and {100 * last_a.top1pct_posts_share:.0f}% in "
+                 f"{int(last_a.year)} ({int(last_a.active_members):,} active); top 1% of quoted members received "
+                 f"{100 * pk_a.top1pct_quotes_received_share:.0f}% → {100 * last_a.top1pct_quotes_received_share:.0f}%"
+                 f" of quotes")
+    fig.tight_layout()
+    fig.savefig(out / "top1pct_shares.png", dpi=DPI)
+    plt.close(fig)
 
     fig, axs = plt.subplots(2, 3, figsize=(14, 7.5))
     axs = axs.ravel()
@@ -692,11 +778,11 @@ def main() -> None:
     peak_rss = rss_mb()
     log(f"done in {runtime:.0f}s, peak RSS {peak_rss:.0f} MB")
     write_report(out, tot, yearly_q, cov, g, top_quoted, top_quoters, top_pr, comm_df, fine_df, sweep, ynet,
-                 flow_long, bstats, monthly, runtime, peak_rss)
+                 flow_long, bstats, monthly, runtime, peak_rss, unl)
 
 
 def write_report(out, tot, yq, cov, g, top_quoted, top_quoters, top_pr, comm, fine, sweep, ynet,
-                 flow_long, bstats, monthly, runtime, peak_rss) -> None:
+                 flow_long, bstats, monthly, runtime, peak_rss, unl) -> None:
     pct = lambda x: f"{100 * x:.1f}%"  # noqa: E731
     pk_m = monthly.loc[monthly.quote_edges.idxmax()]
     pk_ys = yq.loc[yq[yq.posts >= 12 * SHARE_MIN_POSTS].quoting_share.idxmax()]
@@ -777,6 +863,26 @@ def write_report(out, tot, yq, cov, g, top_quoted, top_quoters, top_pr, comm, fi
       f"{cl_min.mean_clustering:.3f} ({int(cl_min.year)}); reciprocity peaked at {rc_pk.reciprocity:.3f} "
       f"({int(rc_pk.year)}), fell to {rc_min.reciprocity:.3f} ({int(rc_min.year)}) and was "
       f"{last.reciprocity:.3f} in {int(last.year)}.")
+    pk_a = ynet.loc[ynet.active_members.idxmax()]
+    big_a = ynet[ynet.active_members >= 1000]
+    ps_lo, ps_hi = big_a.loc[big_a.top1pct_posts_share.idxmin()], big_a.loc[big_a.top1pct_posts_share.idxmax()]
+    qs_lo = big_a.loc[big_a.top1pct_quotes_received_share.idxmin()]
+    qs_hi = big_a.loc[big_a.top1pct_quotes_received_share.idxmax()]
+    w(f"- **What share came from the top 1%.** In {int(pk_a.year)}, the year with most active posters "
+      f"({int(pk_a.active_members):,}), the top 1% ({int(pk_a.top1pct_posters):,} posters) wrote "
+      f"{pct(pk_a.top1pct_posts_share)} of posts and the top 1% of quoted members ({int(pk_a.top1pct_quoted):,} "
+      f"of {int(pk_a.quoted_members):,}) received {pct(pk_a.top1pct_quotes_received_share)} of quotes. In "
+      f"{int(last.year)} ({int(last.active_members):,} active posters) the top 1% ({int(last.top1pct_posters):,}) "
+      f"wrote {pct(last.top1pct_posts_share)} and the top 1% of quoted members ({int(last.top1pct_quoted):,}) "
+      f"received {pct(last.top1pct_quotes_received_share)}. In years with ≥1,000 active posters the posts share "
+      f"ranged {pct(ps_lo.top1pct_posts_share)} ({int(ps_lo.year)}) to {pct(ps_hi.top1pct_posts_share)} "
+      f"({int(ps_hi.year)}) and the quotes-received share {pct(qs_lo.top1pct_quotes_received_share)} "
+      f"({int(qs_lo.year)}) to {pct(qs_hi.top1pct_quotes_received_share)} ({int(qs_hi.year)}). Gini of posts per "
+      f"poster: {pk_a.gini_posts:.3f} ({int(pk_a.year)}) vs {last.gini_posts:.3f} ({int(last.year)}); of quotes "
+      f"received: {pk_a.gini_quotes_received:.3f} vs {last.gini_quotes_received:.3f}."
+      + (f" Yearly graphs include {unl['added']:,} unlinked quote headers matched to a post by author and time "
+         f"({100 * unl['share_of_links']:.3f}% of yearly-graph links)." if unl["present"] else
+         " Yearly graphs use linked quotes only (`unlinked_quotes.db` not found)."))
     tf = flow_long.head(3)
     w(f"- **Cross-board quoting is rare and runs through {top_src.index[0]}.** {tot['cross_board']:,} links "
       f"({pct(tot['cross_board'] / tot['archived'])}) cross boards; {top_src.index[0]} is the source of "
@@ -794,9 +900,19 @@ def write_report(out, tot, yq, cov, g, top_quoted, top_quoters, top_pr, comm, fi
       f"link src → A is flagged *nested* when src also quotes some post B that itself quotes A. "
       f"{tot['nested']:,} links ({pct(tot['nested'] / tot['pairs'])}) are flagged; they count for volume but are "
       f"excluded from the member graphs, so an edge means a member quoted someone directly.")
-    w(f"- Only quote headers carrying a message link are edges. {pct(cov_all)} of all quote headers in archived "
-      f"posts carry a link (lowest {pct(cov_min.linked_header_share)} in {int(cov_min.name)}; "
-      f"`quote_header_coverage.csv`), so the network covers nearly all quoting, slightly less in the first years.")
+    w(f"- Only quote headers carrying a message link are edges of the all-time graph. {pct(cov_all)} of all quote "
+      f"headers in archived posts carry a link (lowest {pct(cov_min.linked_header_share)} in "
+      f"{int(cov_min.name)}; `quote_header_coverage.csv`), so the network covers nearly all quoting, slightly "
+      f"less in the first years.")
+    if unl["present"]:
+        w(f"- Yearly graphs (section 4) add unlinked quote headers matched to an archived post by author name and "
+          f"timestamp (`{unl['path']}`, `analysis/unlinked_quotes.py`): {unl['rows']:,} unlinked headers, "
+          f"{unl['matched']:,} matched to a post; {unl['added']:,} are top-level quotes between known distinct "
+          f"authors not already linked ({unl['dup_linked']:,} duplicates of a linked pair dropped). They are "
+          f"{100 * unl['share_of_links']:.3f}% of yearly-graph links, at most {pct(unl['max_year_share'])} "
+          f"({unl['max_year']}).")
+    else:
+        w(f"- `{unl['path']}` not found: yearly graphs use linked quotes only.")
     w(f"- Lag = quoting post time − quoted post time (forum-local timestamps). {tot['neg_lag']:,} links where the "
       f"quoted post is *later* than the quoting post (clock bugs, merged topics) are excluded from lag statistics; "
       f"{tot['lag_n']:,} links remain. Year = year of the quoting post; posts dated before {FIRST_DAY} are "
@@ -887,11 +1003,25 @@ def write_report(out, tot, yq, cov, g, top_quoted, top_quoters, top_pr, comm, fi
 
     w("## 4. How the network shrank\n")
     w("![yearly](yearly_network.png)\n")
-    w(md_table(ynet.drop(columns=["clustering_nodes", "w_reciprocity", "giant_scc_share"]),
+    w("![top 1%](top1pct_shares.png)\n")
+    w("Structure (`unlinked_links` = matched unlinked quotes included in `quote_links`):\n")
+    w(md_table(ynet[["year", "active_members", "nodes", "node_share_of_active", "edges", "quote_links",
+                     "unlinked_links", "density", "mean_degree", "giant_wcc_share", "giant_scc_share",
+                     "mean_clustering", "reciprocity"]],
                {"year": "{}", "node_share_of_active": "{:.1%}", "density": "{:.2e}", "mean_degree": "{:.1f}",
-                "giant_wcc_share": "{:.1%}", "mean_clustering": "{:.3f}", "reciprocity": "{:.3f}"}))
-    w(f"\nOne directed graph per calendar year of the quoting post. Clustering on a sample of "
-      f"{CLUSTER_SAMPLE:,} nodes in years with more nodes. Full table incl. strong-component share and weighted "
+                "giant_wcc_share": "{:.1%}", "giant_scc_share": "{:.1%}", "mean_clustering": "{:.3f}",
+                "reciprocity": "{:.3f}"}))
+    w("\nConcentration:\n")
+    w(md_table(ynet[["year", "posts", "active_members", "top1pct_posters", "top1pct_posts_share", "gini_posts",
+                     "quoted_members", "top1pct_quoted", "top1pct_quotes_received_share", "gini_quotes_received"]],
+               {"year": "{}", "top1pct_posts_share": "{:.1%}", "gini_posts": "{:.3f}",
+                "top1pct_quotes_received_share": "{:.1%}", "gini_quotes_received": "{:.3f}"}))
+    w(f"\nOne directed graph per calendar year of the quoting post (linked quotes"
+      f"{' plus matched unlinked quotes' if unl['present'] else ''}; self-quotes, unknown authors and nested quotes "
+      f"excluded). `active_members` = members with ≥1 post that year (guest posts excluded), `nodes` = members in "
+      f"that year's quote graph. Top 1% = the ⌊n/100⌋ (at least 1) members with most posts (share of all the "
+      f"year's posts) or most quotes received (share of quotes received, among members quoted that year). "
+      f"Clustering on a sample of {CLUSTER_SAMPLE:,} nodes in years with more nodes. Full table incl. weighted "
       f"reciprocity: `yearly_network.csv`.\n")
 
     w("## 5. Board-to-board flow\n")
