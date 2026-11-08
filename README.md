@@ -28,7 +28,8 @@ analysis/    integrity audit, derive.py (slim core.db), one script per analysis,
 analysis/out/<name>/   report.md + figures + tables for each analysis
 site/        read-only browse/search web app with the results pages (see site/README.md)
 course/      proposal, final report (report.md, build_report.sh -> report.pdf),
-             slides (build_slides.py -> blockland-forum-archive.pptx), DEPOSIT.md (package README)
+             slides (build_slides.py -> blockland-forum-archive.pptx, styled after the forum's
+             classic 2008–2018 theme in course/theme/), DEPOSIT.md (package README)
 data/        forum.db, raw/, raw_superseded/, probes.db, raw_probes/, derived/, exports/,
              package/   (not in git)
 ```
