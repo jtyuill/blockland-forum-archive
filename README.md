@@ -16,8 +16,10 @@ returned the same posts (`analysis/out/integrity.md`, "Refetch history"), and a 
 re-check of 20 random topics on 2026-11-08 found all 619 posts identical
 (`analysis/out/live_check`).
 
-The final report is `course/report.md` (PDF: `course/report.pdf`); the presentation is
-`course/blockland-forum-archive.pptx`. The project proposal is `course/proposal.pdf`.
+The final report is `course/final_report.pdf` (LaTeX source `course/final_report.tex`);
+`course/report.md` (PDF: `course/report.pdf`) is a longer technical report with every
+analysis in full. The presentation is `course/blockland-forum-archive.pptx`. The project
+proposal is `course/proposal.pdf`.
 
 ## Layout
 
@@ -27,7 +29,8 @@ analysis/    integrity audit, derive.py (slim core.db), one script per analysis,
              live_probes.py (polite fetcher for the November 2026 follow-up probes)
 analysis/out/<name>/   report.md + figures + tables for each analysis
 site/        read-only browse/search web app with the results pages (see site/README.md)
-course/      proposal, final report (report.md, build_report.sh -> report.pdf),
+course/      proposal, final report (final_report.tex -> final_report.pdf), longer technical
+             report (report.md, build_report.sh -> report.pdf),
              slides (build_slides.py -> blockland-forum-archive.pptx, styled after the forum's
              classic 2008–2018 theme in course/theme/), DEPOSIT.md (package README)
 data/        forum.db, raw/, raw_superseded/, probes.db, raw_probes/, derived/, exports/,
@@ -73,6 +76,7 @@ matplotlib, networkx, scipy, scikit-learn, python-pptx).
 .venv/bin/python site/app.py --port 8077      # browse + search + /results/ at http://127.0.0.1:8077/
 .venv/bin/python scrape/export.py --db data/forum.db --out data/exports/full
 course/build_report.sh                        # report.md -> report.pdf (pandoc + typst, via nix if missing)
+tectonic course/final_report.tex              # final_report.tex -> final_report.pdf (figures from analysis/out)
 .venv/bin/python course/build_slides.py
 .venv/bin/python scrape/package.py --out data/package/blockland-forums-archive-2026-11
 ```

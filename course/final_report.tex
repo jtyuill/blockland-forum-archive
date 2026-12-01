@@ -1,0 +1,510 @@
+% Final report (course deliverable 6). Build: tectonic course/final_report.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,tabularx,enumitem,titlesec,xcolor,fancyvrb}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../analysis/out/}}
+\newcommand{\repourl}{https://github.com/jtyuill/blockland-forum-archive}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\head}[1]{\textbf{#1}}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{2pt}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Excavating the Blockland Forums:\\[2pt]
+Rise, Peak, and Decline of a Twenty-Year Game Community}\\[5pt]
+Final Report, Foundations of Digital Archaeology\\[2pt]
+Jacob Yuill, Aidan Amphonephong, Larry Wang \quad\textbullet\quad December 1, 2026\\[2pt]
+Repository: \url{\repourl}
+\end{center}
+
+\section{Objective and Motivation}
+
+\head{Goal.} We set out to build a verified archive of the Blockland Forums
+(\code{forum.blockland.us}), the community forum of the brick-building game
+\emph{Blockland} since October 2005, and to use it to explain how the community grew,
+peaked and declined. The forum's statistics page reports 9.65 million posts, 279,675 topics
+and 119,775 accounts; monthly posting peaked at 180,759 posts in August 2011 and fell to 64
+in February 2025. Those totals record the decline but not which boards, members or
+conversations it came from. We collected the posts themselves to answer three questions:
+\begin{enumerate}
+\item[\textbf{Q1}] \emph{Game or social?} Did the 2011 peak and the decline follow the
+  boards about the game (Help, Add-Ons, Gallery, Suggestions) or the social boards (Off
+  Topic, Drama, Forum Games)?
+\item[\textbf{Q2}] \emph{Who stayed?} Grouping members by the year they first posted, how
+  long did each group keep posting, and is the small 2019--2026 community the old core or
+  newcomers?
+\item[\textbf{Q3}] \emph{How did conversations change?} Using quotes to see who replied to
+  whom, how did the number of active people, their connectedness, and the share of activity
+  from a few heavy posters change year by year?
+\end{enumerate}
+We also tried to explain two oddities in the site's own records: 79,559 sign-ups in 2013,
+a year in which posting fell 35\%, and 30 boards on the statistics page against 22 on the
+public index.
+
+\head{Why it matters.} Forums are the main surviving record of 2000s and 2010s internet
+culture, and they are disappearing as communities move to closed platforms such as Discord
+that cannot be searched or archived. The Blockland Forums are still public but nearly
+dormant, so an almost complete record can be captured now. Most research on how online
+communities decline uses large platforms (Reddit, Stack Exchange); a small, well-bounded
+community with a complete twenty-one-year record and one clear peak is a useful contrast,
+and the archive is a preservation product in its own right.
+
+\head{Changes from the proposal.} The objective did not change; the scope grew. The
+proposal committed to the first and last page of every topic (5--6 million posts) and
+about 10,000 profiles. The stretch goal was reached: the archive holds every page of every
+topic and the profile of every member who ever posted, so no result rests on a sample of
+posts. We crawled at 2 requests per second instead of the planned 4--5. Two figures
+quoted in the proposal did not survive the data and are corrected in Section~5.
+
+\section{Data and Data Collection}
+
+\head{Source.} The public pages of \code{forum.blockland.us} (Simple Machines Forum
+2.0.19) exactly as served to a logged-out guest: the board index, every page of every
+board's topic list, every page of every topic (15 posts per page), the statistics page and
+member profiles. Secondary sources were used only to verify or extend: the developer's
+announcement posts, the \code{blockland.us} news archive and \code{brickadia.com} for
+event dates, and live HTTP checks plus the Wayback Machine availability API for a sample
+of 3,000 links found in posts.
+
+\head{Retrieval.} All data were collected by web scraping with a crawler we wrote
+(\code{scrape/crawl.py}; design in Section~4). It ran on a team server from 2026-10-20 to
+2026-11-05. A second, small round of live probes on 2026-11-08 (1,120 requests) fetched
+700 sampled member profiles, tested hidden board and topic ids, and re-fetched 20 random
+topics for comparison with the archive.
+
+\head{Scope and scale.} The archive covers the forum's whole public history: posts dated
+2005-10-17 to 2026-10-30. Table~\ref{tab:data} lists what was collected.
+
+\begin{table}[h]
+\centering\small
+\caption{Data collected. Counts are from the integrity audit (\code{analysis/out/integrity.md}).}
+\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+Record & Count & Important fields \\
+\midrule
+Pages fetched (raw HTML) & 814,235 & URL, HTTP status, bytes, SHA-256, fetch time; 29.1\,GB (6.2\,GB gzipped) \\
+Boards & 22 & name, category, the forum's own topic and post counters \\
+Topics (13,746 listing pages) & 274,486 & title, starter, replies, views, sticky/locked, first and last post \\
+Posts (783,567 topic pages) & 9,532,581 & author id and name, timestamp, HTML as served, plain text, links, quoted message ids, edit note, signature \\
+Injected ad rows & 780,399 & flagged \code{is_ad=1}; not posts \\
+Quote references & 4,432,986 & quoting post $\to$ quoted post (from 3,989,910 posts) \\
+Outbound links & 684,085 & URL, host, category \\
+Member profiles & 16,920 & registration date, last active, post counter, game account id, avatar, website, signature \\
+Forum statistics page & 207 months & new posts, topics and members per month, 2009-08 to 2026-10 \\
+Follow-up probes & 1,120 & purpose, URL, status, server \code{Date} header, SHA-256 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\head{Restrictions, gaps and issues.}
+\begin{itemize}
+\item \emph{Access.} \code{robots.txt} is empty and no fetch ultimately failed (0 failed,
+  19 pages gone on the server). All limits were self-imposed: an identifying user agent
+  (\code{FDAC-ArchivalBot/1.0}, naming the course project), 6 workers sharing a global
+  budget of 2 requests per second, and no logging in.
+\item \emph{Guest view only.} Eight of the forum's 30 boards cannot be seen by a guest, and
+  deleted posts are gone. A logged-out visitor is also served an ``Ad Bot'' post inside
+  threads.
+\item \emph{A moving target.} The forum stayed live during the crawl, so topic lists
+  shifted between requests: 29 listing pages repeated another page's rows and had to be
+  fetched again.
+\item \emph{What the pages do not say.} Timestamps carry no time zone, usernames are shown
+  as of crawl time, and the forum rewrites profanity when it renders a page
+  (``shit''~$\to$~``stuff''). Images and attachments were not downloaded, only their URLs.
+  The statistics page starts in 2009-08; 968,069 archived posts predate it.
+\end{itemize}
+
+\section{Data Processing and Quality}
+
+\head{Raw first, parse later.} Every response is stored gzipped exactly as served, with its
+SHA-256, before anything is parsed. The parser (\code{scrape/parse.py}) is a pure function
+of those files, so the database can be rebuilt offline; we used this to fix a topic-title
+parsing bug and to extend profile parsing without re-fetching a page.
+
+\head{Cleaning.}
+\begin{itemize}
+\item \emph{Ads.} The 780,399 injected ad rows are kept but flagged and excluded from every
+  count.
+\item \emph{Identity.} Members are identified by account number, never by name; 2,326
+  posts with no author (guests, deleted accounts) count as posts but not as members.
+\item \emph{Timestamps (context recovery).} We established that the forum's clock is US
+  Eastern time with daylight saving (\code{analysis/timezone.py}): live profile pages show
+  the forum clock 5 hours behind the server's UTC \code{Date} header in November, no post
+  on any of 14 spring-forward Sundays is dated 02:00--02:59 (996 expected), and the clock
+  runs back one hour on fall-back Sundays. Times are kept as displayed, with a documented
+  rule for conversion to UTC. One post has no date and 10 predate the forum (server clock
+  errors); they are excluded from time series.
+\item \emph{Duplicates.} No duplicate posts were found (same topic, author, time and body
+  under different ids). Among quote references we dropped 397 self-links and 53,277 repeats
+  of the same post pair, and flagged 75,486 quotes nested inside other quotes so that a
+  network edge means a direct reply.
+\item \emph{Unlinked quotes.} 98.4\% of the 4.5 million quote headers link to the exact
+  post they quote. The 71,960 that do not were matched to posts by author name and
+  timestamp, resolving renames through aliases learned from linked headers
+  (\code{analysis/unlinked_quotes.py}). On linked headers treated as if unlinked, the
+  matcher recovers the right post in 49,998 of 50,000 trials. Only 3.0\% of unlinked headers
+  can be matched (most are an anonymous ``Quote'' or cite a source such as ``wikipedia''),
+  and they add 0.03\% to the network's links.
+\item \emph{Board labels.} Each board is labelled \emph{game} or \emph{social} following the
+  forum's own categories (Section~4). Topics are counted on the board where they sit now;
+  surviving ``MOVED'' stubs show that moves across the two types carry 0.18\% of posts.
+\end{itemize}
+
+\head{Validation.} The archive was audited against three independent references: the
+forum's own counters, its board listings, and the live site (Table~\ref{tab:valid}). The
+remaining gap is what a guest cannot see: hidden boards and deleted posts.
+
+\begin{table}[h]
+\centering\small
+\caption{Validation of the archive (\code{analysis/integrity.py}, \code{analysis/live_check.py}).}
+\label{tab:valid}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Check & Result \\
+\midrule
+Forum's post counter & 9,532,581 of 9,651,626 archived (98.77\%) \\
+Forum's topic counter & 274,486 of 279,675 archived (98.14\%) \\
+Posts per topic vs.\ listing (replies + 1) & 274,370 of 274,486 topics exact; 109 short by 738 posts in total \\
+Short pages fetched a second time & all 42 topic pages identical: the posts are missing on the server \\
+Monthly posts vs.\ statistics page & median ratio 0.995 over 2009-08 to 2026-10: the decline is not a crawl artefact \\
+Raw files vs.\ stored SHA-256 & 814,235 of 814,235 match \\
+Live re-check, 2026-11-08 & 20 random topics (53 pages): all 619 posts identical, none added or deleted \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\head{Storage.} The archive is one SQLite database (\code{data/forum.db}) with tables for
+boards, topics, posts, members, the statistics page and crawl provenance (\code{pages},
+\code{frontier}, \code{fetch_log}). Because post bodies make full scans slow, analyses read
+a derived, body-free and indexed copy (\code{core.db}); a separate FTS5 index (3.6\,GB)
+serves full-text search, and a Parquet/CSV export serves outside tools.
+
+\section{Methods and Implementation}
+
+\head{Crawler.} URLs wait in an SQLite frontier ordered by priority, so every board's topic
+list was mapped before any thread was read in depth; a crawl stopped early would still
+have been a usable sample with a known denominator. Six workers share one token-bucket
+rate limiter. On HTTP 403, 429 or 503 it pauses for one to two minutes and lowers the rate,
+then recovers slowly; failed URLs retry with exponential back-off, and requests left in
+flight by a crash are re-queued on restart.
+
+\head{Decline curve} (\code{analysis/decline.py}). Monthly posts, new topics and active
+posters; eras are found by BIC-optimal piecewise-linear segmentation of log posts (at most
+8 segments, each at least 12 months) rather than chosen by eye.
+
+\head{Q1: game vs.\ social} (\code{analysis/game_vs_social.py}). The five boards of the
+forum's ``Off Topic'' category are \emph{social}; the 16 boards about Blockland itself are
+\emph{game}. Because labels are a judgement, every result is recomputed under two
+variants (the proposal's narrow board sets, and the Games board counted as game). Timing is
+compared with centred 12-month means, with the months at which trailing 12-month posts stay
+below 50\%, 10\% and 1\% of their peak, and with a least-squares break point. For each game
+event we compare the 26 weeks after with the 26 weeks before, benchmarked against the same
+windows one year earlier (seasonality) and against a placebo distribution of the same
+statistic at every month start within four years of the event.
+
+\head{Q2: cohorts} (\code{analysis/cohorts.py}). A cohort is the calendar year of a member's
+first post. We compute the share of each cohort posting in each later year, a
+Kaplan--Meier estimate of posting lifespan (first to last post; members who posted in the
+last six months are censored), and concentration measures (members needed for half of a
+year's posts, Gini coefficient). \emph{Core} members are those who posted in ten or more
+distinct years.
+
+\head{Q3: quote network} (\code{analysis/quote_network.py}). An edge $A \to B$ means a post
+by $A$ directly quotes a post by $B$. One directed, weighted member graph is built per
+calendar year with NetworkX (self-quotes and unknown authors removed). We track nodes,
+edges, giant weak and strong components, reciprocity, clustering, quote lag, and the share
+of posts written and quotes received by the top 1\%; on the all-time graph we compute
+$k$-cores, PageRank and Louvain communities.
+
+\head{The oddities.} For the sign-up wave (\code{analysis/signups_2013.py}) we exploited
+sequential member ids: 700 ids were sampled at random from three strata (400 registered in
+2013, 150 in 2010--2012, 150 newer than the last account that ever posted), their profiles
+fetched live, and bot indicators reported with exact (Clopper--Pearson) 95\% intervals. For
+the missing boards (\code{analysis/hidden_boards.py}) we probed every non-public board id from 1 to 60
+and 200 random missing topic ids, and mined the 9.5 million posts for old links into boards
+that are no longer public.
+
+\head{Application.} A read-only web app (\code{site/app.py}, Python standard library only)
+serves the archive locally: browsing by board, topic and member, full-text search with
+filters, and a results section that renders every analysis report with its figures.
+
+\section{Results}
+
+\head{The archive works as planned.} Tables~\ref{tab:data} and~\ref{tab:valid} are the
+evidence: every public page was fetched, 98.77\% of the forum's post counter is archived,
+and a re-check of random topics against the live site found no difference.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{decline/decline_log.png}
+\caption{Posts, new topics and active posters per month (log scale) with the 8-segment
+piecewise-linear fit. Shading marks the eras used in our presentation; numbers mark the
+five largest spikes.}
+\label{fig:decline}
+\end{figure}
+
+\head{The curve} (Figure~\ref{fig:decline}). Posting peaked in August 2011 (176,799
+archived posts; 1,499,624 in 2011) and fell to 1,937 posts in all of 2025. The fall had
+two speeds: about $-20\%$ per year until mid-2018, then $-49\%$ per year. Every board lost
+at least 97.7\% of its 2010--2012 volume. Median thread lifespan grew from 0.42 days (2011)
+to 8.6 days (2025): threads did not die unanswered, they slowed down.
+
+\subsection*{Q1. The peak was social; the decline began on the game boards}
+
+Game boards peaked in 2010-05 (12-month mean) and posted 31.6\% less in 2011 than in 2010,
+while social boards grew 28.8\% in 2011 and peaked in 2011-12; 81.6\% of 2011's posts were
+social (Figure~\ref{fig:q1}). Game boards then led the way down: trailing 12-month posts
+fell for good below half their peak in 2014-02 (game) against 2015-08 (social). From 2013
+the two types moved together (yearly changes correlate at $r = 0.76$ over 2013--2025), and
+the social share of posts rose from 54.3\% (2005--2009) to 93.2\% (2025). All three
+labelling variants agree. The proposal's ``about 72\% social'' does not reproduce: it is
+61.3\% for Off Topic, Drama and Forum Games, and 75.6\% for all five social boards.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{game_vs_social/indexed_decline.png}
+\caption{Posts, new topics and active posters by board type, each indexed to its own peak
+(12-month mean, log scale). Dashed lines use the proposal's narrower board sets.}
+\label{fig:q1}
+\end{figure}
+
+Game events paused the decline but never turned it (Table~\ref{tab:events}). The Steam
+release lifted both board types by 9\% where the same window a year earlier had fallen
+about 35\%, and first-time posters starting on a game board rose from 312 to 440 (unusual
+against placebo dates); 2014 then fell again. No event lifted game boards more than social
+boards. Members tell the same story: of 8,975 who used both board types, 43.6\% stopped
+posting on game boards first and 35.3\% the reverse.
+
+\begin{table}[h]
+\small
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+\captionof{table}{Posts in the 26 weeks after an event divided by the 26 weeks before.}
+\label{tab:events}
+\begin{tabular}{@{}l l r r@{}}
+\toprule
+Event & Date & Game & Social \\
+\midrule
+Greenlight opens & 2012-09-12 & 0.75 & 0.84 \\
+Greenlit & 2013-08-28 & 1.05 & 0.98 \\
+Steam release & 2013-12-16 & 1.09 & 1.09 \\
+Brickadia Alpha 4 & 2019-09-07 & 0.46 & 0.45 \\
+Steam required & 2020-05-20 & 1.31 & 1.24 \\
+Brickadia Early Access & 2025-07-11 & 0.73 & 1.79 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\captionof{table}{Sampled 2013 accounts that survive and never posted ($n = 258$).}
+\label{tab:bots}
+\begin{tabular}{@{}l r r@{}}
+\toprule
+Indicator & Share & 95\% CI \\
+\midrule
+Zero posts on profile counter & 100\% & 98.6--100 \\
+Never logged in & 38.4\% & 32.4--44.6 \\
+Last active $\le$ 1 day after joining & 31.4\% & 25.8--37.4 \\
+Generated-looking username & 39.5\% & 33.5--45.8 \\
+Game account linked & 0.4\% & 0.0--2.1 \\
+Website, link or avatar & 0\% & 0--1.4 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\subsection*{Q2. Most members left within months; the late forum is the old core}
+
+The median member stopped posting 90 days after their first post; 33.2\% were still posting
+after one year, 9.5\% after five and 2.5\% after ten, and 12.5\% wrote exactly one post. The
+2011 cohort, which arrived at the peak, was the least attached (median lifespan 26 days).
+Newcomers then stopped coming: first-time posters fell from 2,726 (2010) to 50 (2020), and
+only four members made a first post after 2020. The 398 core members (2.4\% of all who
+posted) wrote 30.2\% of all posts but 55.0\% of 2019--2026 posts and 93.7\% of 2026's
+(Figure~\ref{fig:q2}). The remnant is not only the founders: cohorts 2005--2012 wrote 30.0\%
+of 2019--2026 posts and cohorts 2013--2016 wrote 41.5\%. Half of each year's posts came from
+142 members in 2011 and from 8 in 2026.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{cohorts/posts_share_by_cohort.png}
+\caption{Share of each year's posts written by each cohort (year of first post).}
+\label{fig:q2}
+\end{figure}
+
+\subsection*{Q3. Conversations shrank and slowed but never fragmented}
+
+Quoting is how members replied: 41.9\% of posts quote another post and 99.0\% of quotes stay
+in the same thread. The yearly network peaked at 4,294 members and 217,190 member pairs in
+2010 and shrank to 85 members and 513 pairs in 2026, yet in every year at least 97.1\% of
+its members form one connected group (Figure~\ref{fig:q3}). What changed is pace and
+texture. The median quote answered a post 5 minutes old in 2011 and 5.4 hours old in 2026;
+clustering fell from 0.52 (2012) to 0.26 (2024) and reciprocity from 0.62 to 0.45.
+Relative concentration did not rise: the top 1\% of posters wrote between 16.6\% and 26.9\%
+of posts in every year with at least 1,000 posters, and the Gini coefficient of posts per
+poster fell from 0.87 (2010) to 0.76 (2026). Louvain communities are eras more than boards:
+the four largest consist of members active in 2008--2012, 2013--2017, 2010--2013 and
+2011--2014.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{quote_network/yearly_network.png}
+\caption{The yearly who-quoted-whom network: size, density, components, clustering,
+reciprocity and mean degree.}
+\label{fig:q3}
+\end{figure}
+
+\subsection*{The two oddities}
+
+\head{The 2013 sign-up wave was automated.} Sign-ups take off in 2013-02 and peak in
+2013-03 (12,081), nine months before the Steam release, and Steam buyers could not register
+on the forum until 2014-02-02. Of 400 sampled 2013 ids, 137 no longer exist and 5 belong to
+members who posted; the other 258 look like Table~\ref{tab:bots}. Only 6.8\% of the members
+in the same id range who did post have generated-looking names. Scaled up, at most about
+200 (95\% CI 5--1,199) of the 2013 non-posting accounts could be players. The pattern never
+stopped: all 150 sampled accounts newer than the last poster exist, none posted and 80\%
+never logged in, which is why no account registered after May 2020 ever posted while the
+statistics page counted 113,690 further sign-ups. The proposal's ``66\% of all current
+accounts'' overstates the wave, since a third of those ids have been deleted
+(Figure~\ref{fig:signups}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{signups_2013/signups_2012_2014.png}
+\caption{Sign-ups per month (statistics page) against first-time posters (archive),
+2012--2014.}
+\label{fig:signups}
+\end{figure}
+
+\head{The missing boards are closed to guests.} The 22 public boards' own counters fall
+short of the statistics page by 8 boards, 4,935 topics and 126,655 posts. All 38 non-public
+board ids from 1 to 60 answer exactly like a made-up id, so a guest cannot tell a hidden
+board from a deleted one. Old links inside posts name some of them: ``General Modification
+Help'', ``Fail Bin'', ``Coding Help'', ``RTB Listings'' and ``Beta Discussion''. Board 38
+(``Fail Bin'') received 71 of the 74 ``topic has been moved'' notices in the archive and is
+the clearest candidate for a live hidden board.
+
+\head{Beyond the questions.} Of a 3,000-URL sample of links shared in posts, 60.0\% still
+work (18.9\% of those first posted in 2006), and the Wayback Machine holds a copy of 41.6\%
+of the dead ones: the posts survived, much of what they pointed at did not.
+
+\section{Problems, Limitations, and Interpretation}
+
+\begin{itemize}
+\item \emph{Guest view only.} Hidden boards and deleted posts (about 1.2\% of the forum's
+  post counter) are absent. We chose not to log in, so the hidden boards' names are partly
+  recovered but their contents are not, and ``Fail Bin'' being live is inference.
+\item \emph{Boards as of 2026.} A topic moved between boards is counted where it sits now.
+  The measured cross-type moves are small (0.18\% of posts), but stubs are usually removed,
+  so this is a lower bound on a bias in Q1.
+\item \emph{Accounts are not people.} One person may own several accounts, and usernames are
+  those current at crawl time; Q2 and Q3 describe accounts.
+\item \emph{Deleted accounts.} 34\% of sampled 2013 accounts no longer exist and may differ
+  from the survivors. The data show that the accounts never participated; that they were
+  bots is the most plausible reading, not a proof.
+\item \emph{Confounded events.} Events after 2019 fall in a forum of a few hundred posts a
+  month. The 2020 Steam requirement coincided with COVID-19 lockdowns and a stolen-key
+  incident, which the data cannot separate.
+\item \emph{One clock and filtered text.} Times are US Eastern as the forum displays them, so
+  hours describe the forum's day, not each member's. The word filter rewrites text before we
+  see it, so some word counts are partly profanity counts.
+\item \emph{Snapshot.} Profile fields are as of November 2026, and the pre-2009 history
+  cannot be checked against the statistics page, which starts in 2009-08.
+\end{itemize}
+
+\head{Interpretation.} The three answers point the same way. The forum grew as a game forum
+and peaked as a social one. The game mattered most for \emph{who arrived}: posting was tied
+to a game key from 2011, and the Steam release brought a last wave of first-time posters to
+the game boards. When new players stopped arriving, the forum kept the people it already
+had, and they kept talking in the same way until the conversation was small enough for
+everyone to know everyone. Decline here is less a collapse of conversation than an end of
+recruitment followed by the slow attrition of a fixed group. These conclusions rest on a
+near-complete record, so sampling error is not the main risk; labelling, identity and the
+guest's view are.
+
+\section{Future Work}
+
+\begin{itemize}
+\item \emph{Recover what the guest view hides.} Ask the forum's operator for read access to
+  the hidden boards, and mine Wayback Machine snapshots for deleted posts, old usernames,
+  the board a topic originally sat on, and the pre-2009 statistics.
+\item \emph{Preserve what the posts point to.} Download linked images and attachments
+  before more of them rot, starting with hosts that are already failing.
+\item \emph{Follow the community out.} Compare with where members went (the successor game
+  Brickadia and its Discord) and test whether the recruitment-then-attrition pattern holds
+  on other small forums, against published results for Reddit and Stack Exchange.
+\item \emph{Extend the analysis.} Convert all times to UTC with the rule we derived, link
+  accounts that are probably one person, and model topics over time.
+\item \emph{Publish responsibly.} Deposit the archive with a removal-request process, and
+  schedule a small incremental re-crawl to keep it current.
+\end{itemize}
+
+\section{Team Contributions}
+
+\begin{itemize}
+\item \textbf{Jacob Yuill:} crawler and server, archive backup and integrity audit,
+  exports, hidden-board search, deposit package.
+\item \textbf{Aidan Amphonephong:} Questions 1 and 3: board labels, quote matching,
+  board-activity and network analyses, figures.
+\item \textbf{Larry Wang:} Question 2 and the 2013 sign-up investigation: cleaning (ads,
+  timestamps, identity), cohort analysis, results website.
+\end{itemize}
+All three wrote the report and presentation and checked each other's results.
+
+\section{Repository and Project Artifacts}
+
+All code, analysis outputs and documentation are in the repository linked on the first
+page; its \code{README.md} describes the layout and the full pipeline. The raw archive is
+not in the repository (6.2\,GB gzipped, and it contains members' posts and profiles), but
+it can be recreated with the crawler, and every number in this report is regenerated from
+the database by the script named beside it.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Location & Contents \\
+\midrule
+\code{scrape/} & crawler, parser, database schema, Parquet/CSV export, deposit packaging \\
+\code{analysis/} & integrity audit, derived databases, one script per analysis, live-probe tools \\
+\code{analysis/out/<name>/} & each analysis's full report (\code{report.md}), figures and CSV tables \\
+\code{site/} & read-only browse, search and results web app \\
+\code{course/} & proposal, this report (\code{final_report.tex}), a longer technical report (\code{report.md}), slides \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\head{To reproduce} (Python 3.12 virtual environment; full command list in the README):
+\begin{Verbatim}[fontsize=\small,xleftmargin=1em]
+python scrape/crawl.py init                       # create the database and frontier
+python scrape/crawl.py run --workers 6 --rate 2   # crawl (resumable)
+python analysis/integrity.py                      # audit -> analysis/out/integrity.md
+python analysis/derive.py                         # analysis database (core.db)
+python analysis/game_vs_social.py                 # likewise cohorts.py, quote_network.py, ...
+python site/app.py --port 8077                    # browse, search and results site
+tectonic course/final_report.tex                  # this report
+\end{Verbatim}
+
+\end{document}
